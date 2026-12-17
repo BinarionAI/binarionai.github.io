@@ -1,41 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy — Binarion</title>
+<title>Privacy Policy — Binarion</title>
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script src="lang.js" defer></script>
 </head>
-<body>
-<main class="wrap doc">
-  <p><a href="./">← Binarion</a></p>
-  <h1>Privacy</h1>
-  <p class="muted">Last updated 17 December 2026</p>
-
-  <h2>This website</h2>
-  <p>This site has no cookies, no analytics and no trackers. It collects nothing. If you email us, we use your email only to reply to you.</p>
-
-  <h2>Our AI assistants</h2>
-  <p>A Binarion assistant answers questions from the information its business gave us (services, prices, hours, policies).</p>
-  <ul>
-    <li>We do <strong>not</strong> save the text of conversations. We keep only daily counts: how many questions an assistant answered and their size, so we can bill fairly and keep the service running.</li>
-    <li>To produce an answer, the question is sent to the AI model provider we use (currently Groq), which processes it under its own terms.</li>
-    <li>Please don't type passwords, card numbers or ID numbers into an assistant.</li>
-  </ul>
-
-  <h2>Binarion Backups (Google Drive access)</h2>
-  <p>"Binarion Backups" is an internal tool that only Binarion's own server uses. It stores encrypted backups of Binarion's own systems in Binarion's own Google Drive.</p>
-  <ul>
-    <li>It uses Google's <code>drive.file</code> permission, so it can see <strong>only the files it created itself</strong>, never any other file in the Drive.</li>
-    <li>Everything is encrypted on our server before upload. Google cannot read it.</li>
-    <li>No data from Google is shared, sold or used for anything else. Access can be removed at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-  </ul>
-  <p>Binarion's use of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-
-  <h2>Your rights</h2>
-  <p>We follow Saudi Arabia's Personal Data Protection Law (PDPL). To ask what we hold about you, or to have it corrected or deleted, email <a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a>.</p>
+<body class="legal-page">
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"><span>Binarion</span></a>
+    <button class="lang" type="button" data-lang-toggle aria-label="Switch language" style="margin-inline-start:auto">العربية</button>
+  </div>
+</header>
+<main class="bar doc">
+  <section class="l-en" lang="en" dir="ltr">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: 17 December 2026 · The Arabic version prevails if the two differ.</p>
+<h3>1. Who we are and our role</h3>
+<ul><li><strong>Binarion</strong> (Binarion, in progress, Riyadh Region). Privacy contact: <a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a></li><li>We are the <strong>controller</strong> of our website visitors' data and of our clients' (businesses') contact data.</li><li>When a business's customer types a question into that business's chat page, the business is the <strong>controller</strong> of that conversation and we are a <strong>processor</strong> acting on its behalf and instructions (see the <strong>Data Processing Addendum</strong>). For requests about your data held by a business, contact the business first; we will help it.</li></ul>
+<p>We comply with the Personal Data Protection Law (PDPL) and its regulations.</p>
+<h3>2. What data we handle</h3>
+<div class="tbl"><table><thead><tr><th>Whose?</th><th>What data?</th><th>From where?</th></tr></thead><tbody><tr><td>Website visitor</td><td>We collect nothing ourselves: no cookies, no analytics. But <strong>our host, GitHub, logs visitors' IP addresses</strong> for security.</td><td>Your device, via GitHub</td></tr><tr><td>Chat page user</td><td>The <strong>question text</strong> you type. Our app <strong>does not store conversation text</strong>; it stores only <strong>daily counts</strong> per business (number of questions, their size, events like "limit reached") <strong>with nothing that identifies you</strong>. The connection passes through Tailscale, which sees your IP address and technical connection data but not the conversation, which stays encrypted until it reaches our server.</td><td>What you type</td></tr><tr><td>Client (business)</td><td>Business name, contact person's name and phone, city, package, payments, working notes, and correspondence.</td><td>You directly (WhatsApp, email, forms)</td></tr><tr><td>Business information</td><td>Services, prices, hours, policies (public business information, not normally personal data).</td><td>The Google Sheet the business owns</td></tr></tbody></table></div>
+<p>We <strong>do not ask for or want</strong> sensitive data (health, financial, ID, religious, etc.) in the chat. The chat page tells users not to type it.</p>
+<h3>3. Why we use data, and the legal basis</h3>
+<div class="tbl"><table><thead><tr><th>Purpose</th><th>Basis</th></tr></thead><tbody><tr><td>Answering your question on a chat page</td><td>Providing a service you asked for, on the business's behalf</td></tr><tr><td>Serving clients, billing, support, communication</td><td>Performing our contract with the client</td></tr><tr><td>Preventing abuse and keeping the service secure</td><td>Legitimate interest (service security)</td></tr><tr><td>Keeping payment records</td><td>Legal obligation (accounting and tax)</td></tr><tr><td>Naming a business or showing its logo as our client</td><td><strong>Its written consent only</strong>, which it may withdraw at any time</td></tr></tbody></table></div>
+<p>We do not sell data, use it for advertising, or send marketing without your consent.</p>
+<h3>4. Who helps us (processors and transfers outside Saudi Arabia)</h3>
+<p>Our main server is <strong>inside Saudi Arabia</strong>. Some services we rely on are outside it:</p>
+<div class="tbl"><table><thead><tr><th>Provider</th><th>What it does</th><th>Data</th><th>Location</th></tr></thead><tbody><tr><td><strong>Groq</strong></td><td>AI model that generates the answer</td><td>Your question text + the business's information</td><td>USA</td></tr><tr><td><strong>Google</strong></td><td>Encrypted backups (Google Drive), business info sheet (Google Sheets), email (Gmail)</td><td>Backups encrypted <strong>before</strong> upload; business information; correspondence</td><td>Outside KSA</td></tr><tr><td><strong>GitHub</strong></td><td>Website hosting</td><td>Visitor IP addresses</td><td>USA</td></tr><tr><td><strong>Tailscale</strong></td><td>Relays the encrypted connection to our server; secure admin access</td><td>IP addresses and technical connection data (cannot see content)</td><td>USA</td></tr><tr><td><strong>Telegram</strong></td><td>Internal alerts to the founders</td><td>Sometimes business names and payment status</td><td>Outside KSA</td></tr><tr><td><strong>WhatsApp</strong></td><td>Talking with clients</td><td>Messages and phone numbers</td><td>Outside KSA</td></tr></tbody></table></div>
+<ul><li>We transfer <strong>only the minimum needed</strong>, in line with the PDPL and the Regulation on Personal Data Transfer outside the Kingdom, relying on the safeguards the Regulation allows, including these providers' data protection terms.</li><li>Under Groq's published policy, it does not retain request content by default but may keep it for <strong>up to 30 days</strong> to fix reliability problems or investigate abuse.</li></ul>
+<h3>5. How long we keep data</h3>
+<div class="tbl"><table><thead><tr><th>Data</th><th>Period</th></tr></thead><tbody><tr><td>Conversation text</td><td><strong>Not stored by our app.</strong> Groq may keep it up to 30 days as in section 4.</td></tr><tr><td>Daily counts</td><td>Not personal data; kept for service statistics and billing.</td></tr><tr><td>Business information</td><td>For the subscription, then <strong>deleted from our systems within 90 days of cancellation</strong>, or sooner on the client's request.</td></tr><tr><td>Encrypted backups</td><td>Nightly copies auto-deleted after <strong>30 nights</strong>; monthly copies after <strong>12 months</strong>. Used only to restore the service after a failure.</td></tr><tr><td>Client records and payment records</td><td>For the relationship, then as long as accounting and tax law require: 10 years.</td></tr><tr><td>GitHub and Tailscale logs</td><td>Under those providers' own policies.</td></tr></tbody></table></div>
+<h3>6. How we protect data</h3>
+<ul><li>The server is in Saudi Arabia, and admin access is <strong>only through our private Tailscale network, for the two founders only</strong>.</li><li>Connections to chat pages are <strong>encrypted</strong> all the way to our server.</li><li>Backups are <strong>encrypted on our server before upload</strong>.</li><li>We don't store conversation text at all, which is the strongest protection.</li></ul>
+<p>No system is 100% secure, but we take reasonable measures and review them.</p>
+<h3>7. Your rights</h3>
+<p>Under the law you may:</p>
+<ol><li>Know how we process your data (this policy).</li><li>Ask for access to your data and a copy of it.</li><li>Ask us to correct it.</li><li>Ask us to destroy it when we no longer need it.</li><li>Withdraw consent where consent is the basis.</li><li>Complain to the <strong>Saudi Data and AI Authority (SDAIA)</strong>.</li></ol>
+<p>Email <a href="mailto:binarionai@gmail.com.">binarionai@gmail.com.</a> We reply within <strong>30 days</strong> (extendable by another 30 days where the law allows, and we will tell you). We may ask for proof of identity. Note: because we don't store conversation text or anything identifying chat users, we usually hold no data about you as a user.</p>
+<h3>8. Data breaches</h3>
+<p>If a breach may harm you, we notify <strong>SDAIA within 72 hours</strong> of becoming aware of it, as the law requires, notify you without undue delay, and notify the business concerned.</p>
+<h3>9. Children</h3>
+<p>Our service is for businesses; chat pages are not designed for children, and we do not knowingly collect children's data. Anyone under the legal age should use them under a guardian's supervision and must not type personal data.</p>
+<h3>10. Changes</h3>
+<p>We post updates here with the date. We tell clients about important changes in advance.</p>
+<h3>11. Contact</h3>
+<p><a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a> | Riyadh Region</p>
+  </section>
+  <section class="l-ar" lang="ar" dir="rtl">
+    <h1>سياسة الخصوصية</h1>
+    <p class="muted">آخر تحديث: ١٧ ديسمبر ٢٠٢٦ · النص العربي هو المعتمد عند أي اختلاف.</p>
+<h3>١. من نحن ودورنا</h3>
+<ul><li><strong>Binarion</strong> (Binarion، قيد الإصدار، منطقة الرياض). للتواصل في الخصوصية: <a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a></li><li>نحن <strong>"جهة التحكم"</strong> في بيانات زوار موقعنا وبيانات التواصل مع عملائنا (المنشآت).</li><li>عندما يكتب عميلُ منشأةٍ سؤالاً في صفحة المحادثة الخاصة بها، فالمنشأة هي <strong>جهة التحكم</strong> في تلك المحادثة، ونحن <strong>"جهة معالجة"</strong> نعالجها نيابة عنها وحسب تعليماتها (انظر <strong>ملحق معالجة البيانات</strong>). لأي طلب يخص بياناتك لدى منشأة، تواصل معها أولاً، وسنساعدها.</li></ul>
+<p>نلتزم بنظام حماية البيانات الشخصية ولوائحه.</p>
+<h3>٢. ما البيانات التي نتعامل معها</h3>
+<div class="tbl"><table><thead><tr><th>من؟</th><th>ما البيانات؟</th><th>من أين؟</th></tr></thead><tbody><tr><td>زائر الموقع</td><td>لا نجمع شيئاً بأنفسنا: لا ملفات تعريف ارتباط (كوكيز) ولا أدوات تحليل. لكن <strong>مزوّد الاستضافة GitHub يسجّل عنوان IP للزائر</strong> لأغراض أمنية.</td><td>جهازك، عبر GitHub</td></tr><tr><td>مستخدم صفحة المحادثة</td><td><strong>نص السؤال</strong> الذي تكتبه. تطبيقنا <strong>لا يحفظ نص المحادثات</strong>، ويحفظ فقط <strong>أعداداً يومية</strong> لكل منشأة (عدد الأسئلة، حجمها، أحداث مثل "الوصول للحد") <strong>دون أي بيانات تعرّف بك</strong>. كما يمر الاتصال عبر Tailscale الذي يرى عنوان IP وبيانات الاتصال التقنية، لكنه لا يرى نص المحادثة لأنها مشفّرة حتى خادمنا.</td><td>ما تكتبه أنت</td></tr><tr><td>العميل (المنشأة)</td><td>اسم المنشأة، اسم الشخص المسؤول، رقم جواله، المدينة، الباقة، المدفوعات، ملاحظات العمل، والمراسلات.</td><td>منك مباشرة (واتساب، بريد، نماذج)</td></tr><tr><td>معلومات المنشأة</td><td>الخدمات والأسعار والدوام والسياسات (معلومات تجارية عامة، ليست بيانات شخصية عادةً).</td><td>ملف Google Sheet الذي تملكه المنشأة</td></tr></tbody></table></div>
+<p><strong>لا نطلب ولا نريد</strong> بيانات حساسة (صحية، مالية، هوية، دينية...) في المحادثة. تنبّه صفحة المحادثة المستخدمين بعدم كتابتها.</p>
+<h3>٣. لماذا نستخدم البيانات والأساس النظامي</h3>
+<div class="tbl"><table><thead><tr><th>الغرض</th><th>الأساس</th></tr></thead><tbody><tr><td>الإجابة على سؤالك في صفحة المحادثة</td><td>تنفيذ خدمة طلبتها، ونيابةً عن المنشأة</td></tr><tr><td>تقديم الخدمة للعميل، الفوترة، الدعم، التواصل</td><td>تنفيذ العقد مع العميل</td></tr><tr><td>الحماية من إساءة الاستخدام وأمن الخدمة</td><td>المصلحة المشروعة (أمن الخدمة)</td></tr><tr><td>حفظ سجلات المدفوعات</td><td>الالتزام بالأنظمة (المحاسبة والضرائب)</td></tr><tr><td>ذكر اسم المنشأة أو شعارها كعميل لنا</td><td><strong>موافقتها المكتوبة فقط</strong>، ويمكنها سحبها في أي وقت</td></tr></tbody></table></div>
+<p>لا نبيع البيانات، ولا نستخدمها للإعلانات، ولا نرسل رسائل تسويقية دون موافقتك.</p>
+<h3>٤. الجهات التي تساعدنا (معالجون ونقل خارج المملكة)</h3>
+<p>خادمنا الرئيسي <strong>داخل المملكة العربية السعودية</strong>. لكن بعض الخدمات التي نعتمد عليها تقع خارجها:</p>
+<div class="tbl"><table><thead><tr><th>الجهة</th><th>ماذا تفعل</th><th>ما البيانات</th><th>المكان</th></tr></thead><tbody><tr><td><strong>Groq</strong></td><td>نموذج الذكاء الاصطناعي الذي يولّد الإجابة</td><td>نص سؤالك + معلومات المنشأة</td><td>الولايات المتحدة</td></tr><tr><td><strong>Google</strong></td><td>نسخ احتياطية مشفّرة (Google Drive)، ملف معلومات المنشأة (Google Sheets)، البريد (Gmail)</td><td>نسخ مشفّرة <strong>قبل</strong> رفعها، ومعلومات المنشأة، والمراسلات</td><td>خارج المملكة</td></tr><tr><td><strong>GitHub</strong></td><td>استضافة الموقع</td><td>عنوان IP للزائر</td><td>الولايات المتحدة</td></tr><tr><td><strong>Tailscale</strong></td><td>تمرير الاتصال المشفّر إلى خادمنا، والوصول الإداري الآمن</td><td>عنوان IP وبيانات اتصال تقنية (لا يرى المحتوى)</td><td>الولايات المتحدة</td></tr><tr><td><strong>Telegram</strong></td><td>تنبيهات داخلية للمؤسسَين</td><td>أسماء المنشآت وحالة الدفع أحياناً</td><td>خارج المملكة</td></tr><tr><td><strong>WhatsApp</strong></td><td>التواصل مع العملاء</td><td>المراسلات وأرقام الجوال</td><td>خارج المملكة</td></tr></tbody></table></div>
+<ul><li>ننقل <strong>أقل قدر لازم</strong> فقط، ووفق نظام حماية البيانات الشخصية ولائحة نقل البيانات الشخصية خارج المملكة، بالاعتماد على الضمانات التي تسمح بها اللائحة، ومنها شروط حماية البيانات لدى هذه الجهات.</li><li>حسب سياسة Groq المنشورة، لا تحتفظ افتراضياً بمحتوى الطلبات، لكن قد تحتفظ بها <strong>حتى ٣٠ يوماً</strong> لمعالجة الأعطال أو التحقيق في إساءة الاستخدام.</li></ul>
+<h3>٥. مدة الاحتفاظ</h3>
+<div class="tbl"><table><thead><tr><th>البيانات</th><th>المدة</th></tr></thead><tbody><tr><td>نص المحادثة</td><td><strong>لا يحفظه تطبيقنا.</strong> قد تحتفظ به Groq حتى ٣٠ يوماً كما في البند ٤.</td></tr><tr><td>الأعداد اليومية</td><td>ليست بيانات شخصية؛ نحتفظ بها لإحصاءات الخدمة والفوترة.</td></tr><tr><td>معلومات المنشأة</td><td>طوال الاشتراك، ثم <strong>تُحذف من أنظمتنا خلال ٩٠ يوماً من الإلغاء</strong> أو قبل ذلك بطلب العميل.</td></tr><tr><td>النسخ الاحتياطية المشفّرة</td><td>ليلية تُحذف تلقائياً بعد <strong>٣٠ ليلة</strong>، وشهرية تُحذف بعد <strong>١٢ شهراً</strong>. لا تُستخدم إلا لاستعادة الخدمة بعد عطل.</td></tr><tr><td>بيانات العميل وسجلات الدفع</td><td>طوال العلاقة، ثم المدة التي تتطلبها الأنظمة المحاسبية والضريبية: ١٠ سنوات.</td></tr><tr><td>سجلات GitHub وTailscale</td><td>حسب سياسات تلك الجهات.</td></tr></tbody></table></div>
+<h3>٦. كيف نحمي البيانات</h3>
+<ul><li>الخادم في المملكة، وإدارته متاحة <strong>فقط عبر شبكة Tailscale الخاصة وللمؤسسَين فقط</strong>.</li><li>الاتصال بصفحة المحادثة <strong>مشفّر</strong> حتى خادمنا.</li><li>النسخ الاحتياطية <strong>تُشفَّر على خادمنا قبل رفعها</strong>.</li><li>لا نحفظ نص المحادثات أصلاً، وهذه أقوى حماية.</li></ul>
+<p>لا يوجد نظام آمن ١٠٠٪، لكننا نتخذ إجراءات معقولة ونراجعها.</p>
+<h3>٧. حقوقك</h3>
+<p>وفق النظام، لك أن:</p>
+<ol><li>تعرف كيف نعالج بياناتك (هذه السياسة).</li><li>تطلب الوصول إلى بياناتك ونسخة منها.</li><li>تطلب تصحيحها.</li><li>تطلب إتلافها إذا لم نعد نحتاجها.</li><li>تسحب موافقتك متى كانت هي الأساس.</li><li>تقدّم شكوى إلى <strong>الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)</strong>.</li></ol>
+<p>راسلنا على <a href="mailto:binarionai@gmail.com.">binarionai@gmail.com.</a> نرد خلال <strong>٣٠ يوماً</strong> (ويجوز التمديد ٣٠ يوماً أخرى في الحالات التي يسمح بها النظام مع إبلاغك). قد نطلب ما يثبت هويتك. ملاحظة: لأننا لا نحفظ نص المحادثات ولا ما يعرّف بمستخدميها، فغالباً لا يكون لدينا بيانات عنك كمستخدم.</p>
+<h3>٨. تسرب البيانات</h3>
+<p>إذا حدث تسرب قد يضر بك، نبلغ <strong>سدايا خلال ٧٢ ساعة</strong> من علمنا به حسب ما يتطلبه النظام، ونبلغك دون تأخير غير مبرر، ونبلغ المنشأة المعنية.</p>
+<h3>٩. الأطفال</h3>
+<p>خدمتنا موجهة للمنشآت، وصفحات المحادثة ليست مصممة للأطفال، ولا نجمع عن قصد بيانات عن الأطفال. على من هو دون السن النظامية استخدامها بإشراف وليّه وعدم كتابة أي بيانات شخصية.</p>
+<h3>١٠. التغييرات</h3>
+<p>ننشر أي تحديث هنا مع تاريخه. التغييرات المهمة نبلغ بها العملاء مسبقاً.</p>
+<h3>١١. التواصل</h3>
+<p><a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a> | منطقة الرياض</p>
+  </section>
 </main>
-<footer class="wrap foot"><a href="./">Binarion</a> · <a href="terms.html">Terms</a> · © 2026 Binarion</footer>
+<footer class="foot">
+  <div class="bar foot-in">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="22" height="22"><span>Binarion</span></a>
+    <nav class="legal">
+      <a href="terms.html" data-i="l_terms">Terms</a>
+      <a href="privacy.html" data-i="l_privacy">Privacy</a>
+      <a href="acceptable-use.html" data-i="l_aup">Acceptable use</a>
+      <a href="ai.html" data-i="l_ai">About our AI</a>
+      <a href="refunds.html" data-i="l_ref">Refunds &amp; cancellation</a>
+      <a href="support.html" data-i="l_sup">Support</a>
+    </nav>
+  </div>
+  <p class="bar muted copy">© 2026 Binarion · binarionai@gmail.com</p>
+</footer>
 </body>
 </html>

@@ -1,33 +1,203 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Binarion — Private AI for businesses</title>
-<meta name="description" content="Binarion builds AI assistants that answer your customers from your own business information. Based in Saudi Arabia.">
+<title>Binarion — Private AI assistants for businesses in Saudi Arabia</title>
+<meta name="description" content="Binarion builds AI assistants that answer your customers from your own business information, in Arabic and English, around the clock. Based in Saudi Arabia.">
+<meta property="og:title" content="Binarion — Private AI for businesses">
+<meta property="og:description" content="An AI assistant that knows your prices, hours and services, and answers your customers 24/7 in Arabic and English.">
+<meta property="og:url" content="https://binarionai.github.io/">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script src="lang.js" defer></script>
 </head>
-<body>
-<main class="wrap">
-  <img class="mark" src="favicon.svg" alt="" width="72" height="72">
-  <h1>Binarion</h1>
-  <p class="lead">Private AI for businesses.</p>
-  <p class="ar" lang="ar" dir="rtl">ذكاء اصطناعي خاص لنشاطك التجاري</p>
+<body class="home">
 
-  <p>We build AI assistants that answer your customers from <strong>your own business information</strong>: your services, prices, hours and policies. Around the clock, in Arabic and English.</p>
-  <p lang="ar" dir="rtl" class="ar-body">نبني مساعدين أذكياء يردّون على عملائك من معلومات نشاطك أنت: خدماتك وأسعارك ومواعيدك وسياساتك، على مدار الساعة، بالعربي والإنجليزي.</p>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"><span>Binarion</span></a>
+    <nav class="menu">
+      <a href="#how" data-i="nav_how">How it works</a>
+      <a href="#demos" data-i="nav_demos">Demos</a>
+      <a href="#pricing" data-i="nav_pricing">Pricing</a>
+      <a href="#faq" data-i="nav_faq">FAQ</a>
+    </nav>
+    <button class="lang" type="button" data-lang-toggle aria-label="Switch language">العربية</button>
+    <a class="btn small" href="#contact" data-i="nav_contact">Contact</a>
+  </div>
+</header>
 
-  <p class="place">Saudi Arabia</p>
+<main>
+  <!-- Hero -->
+  <section class="hero bar">
+    <div class="hero-text">
+      <p class="eyebrow" data-i="eyebrow">Private AI for businesses · Saudi Arabia</p>
+      <h1 data-i="h1">Your customers ask.<br><span class="g">Your assistant answers.</span></h1>
+      <p class="sub" data-i="sub">An AI assistant that knows your prices, hours and services, answers in Arabic and English around the clock, and uses your new prices the moment you change them.</p>
+      <div class="cta">
+        <a class="btn" href="#demos" data-i="cta_demo">Try a live demo</a>
+        <a class="btn ghost" href="#contact" data-i="cta_trial">Get a free trial</a>
+      </div>
+      <ul class="ticks">
+        <li data-i="tick1">Free trial, no payment</li>
+        <li data-i="tick2">Nothing to install</li>
+        <li data-i="tick3">Cancel any time</li>
+      </ul>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phone-head"><span class="dot"></span><b data-i="mock_name">Northgate Dental · Assistant</b></div>
+      <div class="msg me" data-i="mock_q1">How much is teeth cleaning? Are you open on Saturday?</div>
+      <div class="msg bot" data-i="mock_a1">Cleaning and polishing is 250 SAR. On Saturday we're open from 9 am to 9 pm. Would you like our booking number?</div>
+      <div class="msg me" data-i="mock_q2">Yes please</div>
+      <div class="msg bot" data-i="mock_a2">You can book on 011 000 0000, or on WhatsApp at the same number. See you soon!</div>
+      <p class="phone-note" data-i="mock_note">Example conversation</p>
+    </div>
+  </section>
 
-  <nav class="links">
-    <a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a>
-    <a href="https://x.com/BinarionAI">X</a>
-    <a href="https://www.instagram.com/binarionai">Instagram</a>
-    <a href="https://www.tiktok.com/@binarionai">TikTok</a>
-    <a href="https://www.youtube.com/@Binarion">YouTube</a>
-  </nav>
+  <!-- Trust strip -->
+  <section class="strip">
+    <div class="bar strip-in">
+      <span data-i="trust1">Runs on our own server in Saudi Arabia</span>
+      <span data-i="trust2">Customer conversations are not saved</span>
+      <span data-i="trust3">Arabic first, English too</span>
+      <span data-i="trust4">Live in days</span>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="bar block">
+    <h2 data-i="how_h">How it works</h2>
+    <p class="lead2" data-i="how_p">You don't touch anything technical. We do the work; you share a link.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><h3 data-i="s1_h">Tell us about your business</h3><p data-i="s1_p">Your services, prices, hours and policies. A short call or a WhatsApp chat is enough.</p></li>
+      <li><span class="n">2</span><h3 data-i="s2_h">We build and test it</h3><p data-i="s2_p">We set its tone, its rules and what it must never say, then test it on real customer questions before you see it.</p></li>
+      <li><span class="n">3</span><h3 data-i="s3_h">Share the link</h3><p data-i="s3_p">Put it in your Instagram bio, WhatsApp replies or Google Maps profile. Change a price in a Google Sheet on your phone and the next answer uses it.</p></li>
+    </ol>
+  </section>
+
+  <!-- Demos -->
+  <section id="demos" class="bar block">
+    <h2 data-i="demo_h">Try it yourself</h2>
+    <p class="lead2" data-i="demo_p">These are demo businesses we built to show what an assistant can do. Ask them anything: prices, hours, location, offers.</p>
+    <div class="demos">
+      <a class="demo" href="https://bronixserver.tail558b3c.ts.net:10000/c/northgate-dental" target="_blank" rel="noopener"><span class="ic">🦷</span><b>Northgate Family Dental</b><small data-i="d_dental">Dental clinic</small></a>
+      <a class="demo" href="https://bronixserver.tail558b3c.ts.net:10000/c/alanaqa-barber" target="_blank" rel="noopener"><span class="ic">💈</span><b>Al Anaqa Men's Salon</b><small data-i="d_barber">Barber</small></a>
+      <a class="demo" href="https://bronixserver.tail558b3c.ts.net:10000/c/lamsat-jamal" target="_blank" rel="noopener"><span class="ic">💅</span><b>Lamsat Jamal Salon</b><small data-i="d_salon">Women's salon</small></a>
+      <a class="demo" href="https://bronixserver.tail558b3c.ts.net:10000/c/fitzone-gym" target="_blank" rel="noopener"><span class="ic">🏋️</span><b>FitZone Gym</b><small data-i="d_gym">Gym</small></a>
+      <a class="demo" href="https://bronixserver.tail558b3c.ts.net:10000/c/bait-alkabsa" target="_blank" rel="noopener"><span class="ic">🍛</span><b>Bait Al Kabsa</b><small data-i="d_rest">Restaurant</small></a>
+      <a class="demo" href="https://bronixserver.tail558b3c.ts.net:10000/c/dar-aloud" target="_blank" rel="noopener"><span class="ic">🪔</span><b>Dar Al Oud</b><small data-i="d_oud">Perfume &amp; oud shop</small></a>
+      <a class="demo" href="https://bronixserver.tail558b3c.ts.net:10000/c/lamaa-carwash" target="_blank" rel="noopener"><span class="ic">🚗</span><b>Lamaa Car Wash</b><small data-i="d_car">Car wash &amp; detailing</small></a>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="bar block">
+    <h2 data-i="why_h">Why Binarion</h2>
+    <div class="feats">
+      <div class="feat"><h3 data-i="f1_h">Knows your business</h3><p data-i="f1_p">Built to answer from your information only, and to send customers to you when it isn't sure.</p></div>
+      <div class="feat"><h3 data-i="f2_h">Arabic first</h3><p data-i="f2_p">Understands Saudi dialect and answers in Arabic or English, whichever the customer uses.</p></div>
+      <div class="feat"><h3 data-i="f3_h">Always on</h3><p data-i="f3_p">Nights, weekends and Eid. No customer waits for a reply.</p></div>
+      <div class="feat"><h3 data-i="f4_h">You stay in control</h3><p data-i="f4_p">Edit prices, hours and offers from a Google Sheet on your phone. No app to learn.</p></div>
+      <div class="feat"><h3 data-i="f5_h">Private</h3><p data-i="f5_p">Runs on our own server in Saudi Arabia. We don't save your customers' conversations.</p></div>
+      <div class="feat"><h3 data-i="f6_h">Done for you</h3><p data-i="f6_p">We set it up, test it and keep it running. You just share the link.</p></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="bar block">
+    <h2 data-i="price_h">Simple pricing</h2>
+    <p class="lead2" data-i="price_p">A one-time setup, then a monthly fee. Every package starts with a free trial.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+        <p class="price"><b>199</b> <span data-i="per_month">SAR / month</span></p>
+        <p class="setup" data-i="setup_s">+ 990 SAR one-time setup</p>
+        <ul>
+          <li data-i="p_s1">Up to 5 documents of your info</li>
+          <li data-i="p_s2">Edit any time from Google Sheets</li>
+          <li data-i="p_s3">2 updates by us each month</li>
+          <li data-i="p_s4">1 language</li>
+          <li data-i="p_s5">Up to 1,500 questions a month</li>
+          <li data-i="p_s6">Reply within 2 business days</li>
+        </ul>
+      </div>
+      <div class="plan hot">
+        <p class="tag" data-i="popular">Most popular</p>
+        <h3>Business</h3>
+        <p class="price"><b>399</b> <span data-i="per_month">SAR / month</span></p>
+        <p class="setup" data-i="setup_b">+ 1,990 SAR one-time setup</p>
+        <ul>
+          <li data-i="p_b1">Up to 20 documents</li>
+          <li data-i="p_b2">Arabic and English</li>
+          <li data-i="p_b3">10 updates by us each month</li>
+          <li data-i="p_b4">Monthly report: top and unanswered questions</li>
+          <li data-i="p_b5">Staff assistant for 3 employees</li>
+          <li data-i="p_b6">Reply within 1 business day</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <p class="price"><b>799</b> <span data-i="per_month">SAR / month</span></p>
+        <p class="setup" data-i="setup_p">+ 3,990 SAR one-time setup</p>
+        <ul>
+          <li data-i="p_p1">Unlimited documents (fair use)</li>
+          <li data-i="p_p2">All supported languages</li>
+          <li data-i="p_p3">Unlimited updates by us</li>
+          <li data-i="p_p4">Monthly report</li>
+          <li data-i="p_p5">Staff assistant for 10 employees</li>
+          <li data-i="p_p6">Same-business-day reply</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine" data-i="price_fine">Prices in Saudi riyals. Monthly fees are paid in advance; cancel any time and the service runs to the end of the paid month. See the <a href="terms.html">terms</a>.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bar block narrow">
+    <h2 data-i="faq_h">Questions</h2>
+    <details><summary data-i="q1">Do my customers need to install anything?</summary><p data-i="a1">No. It's a link that opens in any phone browser.</p></details>
+    <details><summary data-i="q2">What if it doesn't know the answer?</summary><p data-i="a2">It says so, and tells the customer how to reach you directly. It doesn't make up prices.</p></details>
+    <details><summary data-i="q3">Can it take bookings or payments?</summary><p data-i="a3">Not yet. It answers questions and points customers to your booking number or link.</p></details>
+    <details><summary data-i="q4">Is my information safe?</summary><p data-i="a4">We only use your public business information. Customer conversations are not saved. To produce an answer, the question is processed by our AI model provider. Details in our <a href="privacy.html">privacy policy</a>.</p></details>
+    <details><summary data-i="q5">How fast can we start?</summary><p data-i="a5">Usually within a week of getting your information, often sooner.</p></details>
+    <details><summary data-i="q6">Does it work on WhatsApp?</summary><p data-i="a6">Today it's a link you can share anywhere, including WhatsApp. A full WhatsApp assistant is coming as an add-on.</p></details>
+    <details><summary data-i="q7">Can I cancel?</summary><p data-i="a7">Any time, with no penalty. The assistant runs until the end of the month you've paid for.</p></details>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="bar block">
+    <div class="final">
+      <h2 data-i="c_h">Try it free for your business</h2>
+      <p data-i="c_p">Tell us your business name and what you do. We'll build a trial assistant for you, free.</p>
+      <div class="cta center">
+        <a class="btn" href="mailto:binarionai@gmail.com?subject=Free%20trial" data-i="c_btn">Email binarionai@gmail.com</a>
+      </div>
+      <nav class="social">
+        <a href="https://x.com/BinarionAI" target="_blank" rel="noopener">X</a>
+        <a href="https://www.instagram.com/binarionai" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@binarionai" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@Binarion" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </section>
 </main>
-<footer class="wrap foot"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · © 2026 Binarion</footer>
+
+<footer class="foot">
+  <div class="bar foot-in">
+    <div><a class="brand" href="./"><img src="favicon.svg" alt="" width="22" height="22"><span>Binarion</span></a>
+      <p class="muted" data-i="foot_p">Private AI for businesses. Saudi Arabia.</p></div>
+    <nav class="legal">
+      <a href="terms.html" data-i="l_terms">Terms</a>
+      <a href="privacy.html" data-i="l_privacy">Privacy</a>
+      <a href="acceptable-use.html" data-i="l_aup">Acceptable use</a>
+      <a href="ai.html" data-i="l_ai">About our AI</a>
+      <a href="refunds.html" data-i="l_ref">Refunds &amp; cancellation</a>
+      <a href="support.html" data-i="l_sup">Support</a>
+    </nav>
+  </div>
+  <p class="bar muted copy">© 2026 Binarion</p>
+</footer>
 </body>
 </html>
