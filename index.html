@@ -10,14 +10,16 @@
 <meta property="og:url" content="https://binarionai.github.io/">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="lang.js" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="lang.js?v=3" defer></script>
+<script src="binarion-intro.js?v=3" defer></script>
+<script src="motion.js?v=3" defer></script>
 </head>
 <body class="home">
 
 <header class="top">
   <div class="bar">
-    <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"><span>Binarion</span></a>
+    <a class="brand" href="./" aria-label="Binarion"><img src="favicon.svg" alt="" width="30" height="30"></a>
     <nav class="menu">
       <a href="#how" data-i="nav_how">How it works</a>
       <a href="#demos" data-i="nav_demos">Demos</a>
@@ -33,6 +35,9 @@
   <!-- Hero -->
   <section class="hero bar">
     <div class="hero-text">
+      <div class="hero-mark" dir="ltr">
+        <span class="hm-word" id="hm-word">BINARION</span>
+      </div>
       <p class="eyebrow" data-i="eyebrow">Private AI for businesses · Saudi Arabia</p>
       <h1 data-i="h1">Your customers ask.<br><span class="g">Your assistant answers.</span></h1>
       <p class="sub" data-i="sub">An AI assistant that knows your prices, hours and services, answers in Arabic and English around the clock, and uses your new prices the moment you change them.</p>
@@ -166,6 +171,29 @@
     <details><summary data-i="q7">Can I cancel?</summary><p data-i="a7">Any time, with no penalty. The assistant runs until the end of the month you've paid for.</p></details>
   </section>
 
+  <!-- Our road: the three brands, each animation plays when it scrolls into view -->
+  <section id="road" class="bar block">
+    <h2 data-i="road_h">Our road</h2>
+    <p class="lead2" data-i="road_p">We start with assistants for businesses. Every client brings us closer to the next step.</p>
+    <div class="road">
+      <div class="stop">
+        <div class="anim" data-src="anim/binarion.html?v=3"></div>
+        <h3 class="stop-name">BIN<i>A</i>R<i>I</i>ON</h3><p class="when g" data-i="r1_when">Today</p>
+        <p data-i="r1_p">AI assistants that answer your customers from your own information.</p>
+      </div>
+      <div class="stop">
+        <div class="anim" data-src="anim/leibnix.html?v=2"></div>
+        <h3 class="stop-name">LEIBNI<i>X</i></h3><p class="when" data-i="r2_when">Next</p>
+        <p data-i="r2_p">Our own AI model, built for Arabic and for business. Lemma, Theorem, QED.</p>
+      </div>
+      <div class="stop">
+        <div class="anim" data-src="anim/eltanin.html?v=2"></div>
+        <h3 class="stop-name el">ELTANIN</h3><p class="when o" data-i="r3_when">Later</p>
+        <p data-i="r3_p">Our own data center in Saudi Arabia, so your data never has to leave the Kingdom.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section id="contact" class="bar block">
     <div class="final">
@@ -186,7 +214,7 @@
 
 <footer class="foot">
   <div class="bar foot-in">
-    <div><a class="brand" href="./"><img src="favicon.svg" alt="" width="22" height="22"><span>Binarion</span></a>
+    <div><a class="brand" href="./"><span class="wordmark">BIN<i>A</i>R<i>I</i>ON</span></a>
       <p class="muted" data-i="foot_p">Private AI for businesses. Saudi Arabia.</p></div>
     <nav class="legal">
       <a href="terms.html" data-i="l_terms">Terms</a>
