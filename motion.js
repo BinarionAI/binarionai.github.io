@@ -11,7 +11,7 @@
   // Hero wordmark
   var word = document.getElementById("hm-word");
   if (word && window.binarionIntro) {
-    document.fonts.ready.then(function () { binarionIntro(word); });
+    document.fonts.ready.then(function () { binarionIntro(word, { speed: 1.9 }); });
   }
   if (!reduce) document.documentElement.classList.add("motion");
 
