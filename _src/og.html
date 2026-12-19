@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Source of og.png, the 1200x630 preview shown when the site link is shared (WhatsApp, X, LinkedIn).
+     Rebuild: msedge --headless --screenshot=og.png --window-size=1200,630 file:///.../website/_src/og.html
+     Brand rule: the B mark and the BINARION word never sit side by side, so this card uses the word only. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0A0A0A; }
+  body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; color: #fff; position: relative; }
+  .glow { position: absolute; inset: auto -120px -260px auto; width: 720px; height: 720px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(34,197,94,.22), rgba(34,197,94,0) 65%); }
+  .wrap { position: absolute; inset: 0; padding: 70px 84px; display: flex; flex-direction: column; }
+  .eyebrow { color: #22C55E; font-size: 30px; font-weight: 600; }
+  h1 { margin: 26px 0 0; font-size: 92px; line-height: 1.12; font-weight: 800; letter-spacing: -1px; }
+  h1 span { color: #22C55E; }
+  .sub { margin-top: 26px; font-size: 32px; color: #BDBDBD; }
+  .bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; direction: ltr; }
+  .wm { font-size: 34px; font-weight: 700; letter-spacing: .14em; }
+  .wm i { font-style: normal; color: #22C55E; }
+  .pill { direction: rtl; font-size: 27px; font-weight: 700; color: #052e16; background: #22C55E; padding: 14px 30px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="eyebrow">مساعد ذكي للمنشآت الصغيرة · السعودية</div>
+    <h1>عملاؤك يسألون.<br><span>ومساعدك يجاوب.</span></h1>
+    <div class="sub">يرد من أسعاركم ومعلوماتكم أنتم · بدون تطبيق</div>
+    <div class="bottom">
+      <div class="wm">BIN<i>A</i>R<i>I</i>ON</div>
+      <div class="pill">تجربة مجانية</div>
+    </div>
+  </div>
+</body>
+</html>
