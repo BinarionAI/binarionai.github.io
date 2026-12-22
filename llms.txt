@@ -18,5 +18,6 @@
 - [Home (Arabic)](https://binarionai.github.io/): what it does, demo shops, prices, questions
 - [Home (English)](https://binarionai.github.io/en.html)
 - [About](https://binarionai.github.io/about-en.html)
+- [What's new, by version](https://binarionai.github.io/news.html?lang=en)
 - [How the assistant works](https://binarionai.github.io/ai.html?lang=en)
 - [Privacy](https://binarionai.github.io/privacy.html?lang=en), [Terms](https://binarionai.github.io/terms.html?lang=en), [Refunds](https://binarionai.github.io/refunds.html?lang=en)
