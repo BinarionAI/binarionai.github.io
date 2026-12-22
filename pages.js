@@ -48,14 +48,15 @@
     place.querySelector(".no").textContent = r.querySelector("b").textContent; place.querySelector(".no").style.display = r.querySelector("b").textContent ? "" : "none"; place.firstChild.lastChild.textContent = r.querySelector("span").textContent;
   }
   function soon() { if (!tick) tick = requestAnimationFrame(look); }
-  function arrive() { var t = location.hash.length > 1 && document.getElementById(twin(location.hash.slice(1))); if (!t || !t.classList.contains("part")) return; if ("#" + t.id !== location.hash) location.replace("#" + t.id); held = true; t.scrollIntoView(); soon(); }
+  function unfold(t) { var d = t && t.querySelector("details"); if (d) d.open = true; }      // News: a link to a version opens it
+  function arrive() { var t = location.hash.length > 1 && document.getElementById(twin(location.hash.slice(1))); if (!t || !t.classList.contains("part")) return; unfold(t); if ("#" + t.id !== location.hash) location.replace("#" + t.id); held = true; t.scrollIntoView(); soon(); }
   function tell(words) { if (!said) { said = document.createElement("div"); said.className = "said"; said.setAttribute("role", "status"); document.body.appendChild(said); } said.textContent = words; void said.offsetWidth; said.classList.add("on"); clearTimeout(said.t); said.t = setTimeout(function () { said.classList.remove("on"); }, 1600); }
   if (document.querySelector(".sheet")) {
     addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon); addEventListener("hashchange", arrive);
     ["wheel", "touchmove", "keydown"].forEach(function (n) { addEventListener(n, function () { held = false; }, { passive: true }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && place && place.classList.contains("open")) { open(false); place.firstChild.focus(); } });
     document.addEventListener("click", function (e) {
-      if (place && !place.contains(e.target)) open(false); var a = e.target.closest('a[href^="#s"]'); if (!a) return; held = true; soon();
+      if (place && !place.contains(e.target)) open(false); var a = e.target.closest('a[href^="#s"]'); if (!a) return; held = true; unfold(document.getElementById(a.getAttribute("href").slice(1))); soon();
       if (a.classList.contains("no") && navigator.clipboard) navigator.clipboard.writeText(location.origin + location.pathname + "?lang=" + root.lang + a.getAttribute("href")).then(function () { tell(en() ? "Link copied" : "انتسخ الرابط"); }, function () {});
     });
   }
@@ -66,9 +67,10 @@
     all(".week").forEach(function (w) { w.children[new Date(Date.now() + 108e5).getUTCDay()].classList.add("now"); });
   }
 
+  function folds(to) { return parts.map(function (p, i) { var d = p.querySelector("details"); if (d && to) d.open = to[i]; return !!d && d.open; }); }      // which versions are open
   if (b) b.onclick = function () {
-    var i = now, y = i >= 0 && parts[i].getBoundingClientRect().top; root.lang = en() ? "ar" : "en"; root.dir = en() ? "ltr" : "rtl"; try { localStorage.setItem("lang", root.lang); } catch (e) {}
-    if (/[?&]lang=/.test(location.search) || location.hash) history.replaceState(null, "", location.pathname + (location.hash ? "#" + twin(location.hash.slice(1)) : "")); links(); build();
+    var was = folds(), i = now, y = i >= 0 && parts[i].getBoundingClientRect().top; root.lang = en() ? "ar" : "en"; root.dir = en() ? "ltr" : "rtl"; try { localStorage.setItem("lang", root.lang); } catch (e) {}
+    if (/[?&]lang=/.test(location.search) || location.hash) history.replaceState(null, "", location.pathname + (location.hash ? "#" + twin(location.hash.slice(1)) : "")); links(); build(); folds(was);
     if (i >= 0 && parts[i]) scrollBy(0, parts[i].getBoundingClientRect().top - y); slide(false);
   };
   if (document.querySelector(".l-ar") || root.hasAttribute("data-both")) links();
@@ -115,13 +117,51 @@
   /* a refresh, or back from another page: the same line at the same height, also when our letters came late. Kept in this page's own entry in the
      browser's history, like the number of pixels the browser keeps itself. */
   var spots = function () { return all(".part, .stops > div").filter(function (p) { return p.offsetHeight; }); };
-  addEventListener("pagehide", function () {
-    var list = spots(), i = list.length - 1; while (i > 0 && list[i].getBoundingClientRect().top > 1) i--; if (!list[i]) return;
-    try { history.replaceState(Object.assign({}, history.state, { y: scrollY, part: i, far: list[i].getBoundingClientRect().top }), ""); } catch (e) {}
-  });
-  window.PLACE = function () { window.PLACE = null; var s = history.state, p = s && s.part >= 0 && scrollY > 4 && spots()[s.part]; if (p) scrollBy({ top: p.getBoundingClientRect().top - s.far, behavior: "instant" }); };
+  var later; function save() {
+    clearTimeout(later); if (window.PLACE) return; var list = spots(), i = list.length - 1; while (i > 0 && list[i].getBoundingClientRect().top > 1) i--; if (!list[i]) return;
+    try { history.replaceState(Object.assign({}, history.state, { y: scrollY, open: folds(), part: i, far: list[i].getBoundingClientRect().top }), ""); } catch (e) {}
+  }      // leaving, and also a moment after every stop: Chrome does not always keep what is saved while a page is being refreshed
+  addEventListener("pagehide", save); addEventListener("scroll", function () { clearTimeout(later); later = setTimeout(save, 250); }, { passive: true }); document.addEventListener("toggle", function () { clearTimeout(later); later = setTimeout(save, 60); }, true);
+  window.PLACE = function () { window.PLACE = null; var s = history.state; if (s && s.open) folds(s.open); var p = s && s.part >= 0 && scrollY > 4 && spots()[s.part]; if (p) scrollBy({ top: p.getBoundingClientRect().top - s.far, behavior: "instant" }); };
   var hang = document.querySelector(".hang"); if (hang) hang.addEventListener("pointerenter", function () { if (hang.getAnimations && !hang.getAnimations().length) ring(); });      // touch the sign and it swings
-  arrive();
+  walls(); arrive();
+
+  /* ---- News: the old look on a wall, and our cat with a roller. Push the cat (or tap: it walks by itself) and the new look is painted over the old one.
+     --p is how much is painted, 0 to 100: from the right in Arabic, from the left in English. pages.css does the rest with it. ---- */
+  function walls() {
+    var PUSS = '<i class="roll"></i><svg viewBox="0 -14 120 96" aria-hidden="true"><path d="M60 -14V-4" stroke="#5D6B62" stroke-width="5"/><path d="M60 -6V22" stroke="#07130C" stroke-width="10" stroke-linecap="round"/><path d="M60 -6V22" stroke="#D29A5B" stroke-width="5.500" stroke-linecap="round"/><g class="puss">'
+      + '<path class="wag" d="M56 66q-11 1-12-7t-6-8" fill="none" stroke="var(--cat)" stroke-width="4.500" stroke-linecap="round"/><g transform="translate(77.300 -63) scale(.27)"><path fill="var(--cat)" d="M-96 500q-8-72 8-122h48q16 50 8 122z"/><path fill="var(--cat2)" d="M-72 408h16v9h-16zM-76 428h24v9h-24zM-78 448h28v9h-28z"/>'
+      + '<path fill="var(--cat)" d="M-98 352V306l20 13h28l20-13v46q0 36-34 36t-34-36z"/><path fill="var(--cat2)" d="M-74 321h5v18h-5zM-66.500 321h5v22h-5zM-59 321h5v18h-5z"/><g class="look"><path fill="var(--cat)" d="M-80 404h34v56h-34z"/><path fill="#fff" d="M-80 370q0-14 16-14t16 14q0 17-16 17t-16-17zM-86 398q22 12 44 0l-6 48q-16 12-32 0z"/><path fill="#07130C" d="M-85 342h9v12h-9zM-52 342h9v12h-9zM-70 360h12l-6 7z"/><path d="M-64 366v5q-1 6-8 5M-64 371q1 6 8 5" fill="none" stroke="#07130C" stroke-width="3" stroke-linecap="round"/></g></g>'
+      + '<path d="M52.500 46C39 39 42 9 56.500 1M67.500 46C81 39 78 9 63.500 1" fill="none" stroke="var(--cat)" stroke-width="5" stroke-linecap="round"/><circle cx="56.500" cy="1" r="3.400" fill="#fff" stroke="var(--cat)" stroke-width="1.200"/><circle cx="63.500" cy="1" r="3.400" fill="#fff" stroke="var(--cat)" stroke-width="1.200"/></g><g class="paws" fill="#fff" stroke="var(--cat)" stroke-width="1.200"><rect class="up" x="51" y="68" width="8" height="5" rx="2"/><rect x="61" y="68" width="8" height="5" rx="2"/></g></svg>';
+    all(".wall").forEach(function (w) {
+      var view = w.firstChild, side = w.closest("[dir]").dir === "rtl" ? 1 : -1, p = 50, run = 0, from = null, moved = false, seen = still.matches, walk = document.createElement("div"), rail = document.createElement("div"), key = document.createElement("input");
+      walk.className = "walk"; rail.className = "rail"; rail.innerHTML = PUSS; key.type = "range"; key.min = 0; key.max = 100; key.step = 10; key.setAttribute("aria-label", w.dataset.name); walk.appendChild(key); w.appendChild(walk); w.appendChild(rail); w.classList.add("live");
+      function put(x) {
+        var wide = view.clientWidth || 300, was = p; p = Math.round(Math.max(0, Math.min(100, x)) * wide / 100) / wide * 100; w.style.setProperty("--p", p.toFixed(3));      // whole pixels: the photo never trembles
+        if (p !== was) w.style.setProperty("--lean", p > was ? -side : side); w.classList.toggle("step", Math.floor(p * wide / 1400) % 2 === 1); w.classList.toggle("done", p > 99.5);
+        key.value = p; key.setAttribute("aria-valuetext", p < 5 ? w.dataset.old : p > 95 ? w.dataset.new : w.dataset.old + " / " + w.dataset.new);
+      }
+      function go(to, ms) {
+        cancelAnimationFrame(run); if (still.matches) return put(to); var a = p, t0 = 0; ms = ms || Math.max(380, Math.abs(to - p) * 11); w.classList.add("going");
+        run = requestAnimationFrame(function f(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / ms); put(a + (to - a) * (k < .5 ? 2 * k * k : 1 - Math.pow(2 - 2 * k, 2) / 2)); if (k < 1) run = requestAnimationFrame(f); else w.classList.remove("going"); });
+      }
+      function stop() { seen = true; cancelAnimationFrame(run); w.classList.remove("going"); }
+      w.addEventListener("pointerdown", function (e) { if (e.button || !e.isPrimary) return; stop(); from = { x: e.clientX, p: p }; moved = false; });
+      w.addEventListener("pointermove", function (e) {
+        if (!from || !e.isPrimary) return; var d = e.clientX - from.x; if (!moved) { if (Math.abs(d) < 6) return; moved = true; from.x = e.clientX; d = 0; w.classList.add("held"); try { w.setPointerCapture(e.pointerId); } catch (x) {} }
+        put(from.p - side * d / view.clientWidth * 100);
+      });
+      function drop() { if (from && moved && (p < 8 || p > 92)) go(p < 8 ? 0 : 100, 160); from = null; w.classList.remove("held"); }
+      w.addEventListener("pointerup", drop); w.addEventListener("pointercancel", drop); w.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      w.addEventListener("click", function () { if (moved) { moved = false; return; } go(p < 99 ? 100 : 0); });
+      key.addEventListener("input", function () { stop(); put(+key.value); }); key.addEventListener("click", function (e) { e.stopPropagation(); });
+      put(seen || !window.IntersectionObserver ? 50 : 0); if (seen || !window.IntersectionObserver) return;
+      new IntersectionObserver(function (es, o) {      // the first time it is on the screen, with both photos there: the cat paints half and waits for you
+        if (!es[0].isIntersecting) return; o.disconnect();
+        Promise.race([Promise.all(all("img", w).map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })), new Promise(function (r) { setTimeout(r, 3000); })]).then(function () { setTimeout(function () { if (!seen) go(50, 1300); }, 350); });
+      }, { threshold: .35 }).observe(view);
+    });
+  }
 
   var boxes = all(".anim"); if (!boxes.length || !window.IntersectionObserver) return;
   function fit(x) { var f = x.querySelector("iframe"); if (f) f.style.transform = "scale(" + x.clientWidth / 800 + ")"; }

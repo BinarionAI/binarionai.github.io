@@ -11,7 +11,7 @@
  * red/cyan and locks green: "AI" wakes up inside the name. Sizes are in em, so it follows the element's
  * font-size. Respects prefers-reduced-motion (shows the final state at once). Calling it again replays.
  * No inline style attributes (works under a strict CSP); styles are injected once as a <style> element.
- * Copies: website/binarion-intro.js, homelab/dash/web/public/binarion-intro.js. Edit here, then copy.
+ * The dashboard has a copy: edit here, then copy.
  */
 (function () {
   var CSS = [
