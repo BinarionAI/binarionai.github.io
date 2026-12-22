@@ -9,7 +9,7 @@
 /* The side pages (terms, privacy..., About, wrong address): the same shop as the home page. The title is painted on the wall, the document is a sheet
    under the black tabs, and every part of it has a yellow price tag with its number. release.py makes the pages; pages.js moves the place marker. */
 :root { --green: #22C55E; --tag: #FFE14A; --display: "Lalezar", "Segoe UI", Tahoma, sans-serif; --text: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
-  color-scheme: light; --page: #DFF6E6; --ink: #07130C; --soft: #45564C; --paper: #FFFFFF; --panel: #EEF8F1; --rule: #C3D1C8; --edge: #6B7F73; --btn: #07130C; --btn-ink: #FFFFFF; --tabs: #07130C; --tabs-ink: #FFFFFF;
+  color-scheme: only light; --page: #DFF6E6; --ink: #07130C; --soft: #45564C; --paper: #FFFFFF; --panel: #EEF8F1; --rule: #C3D1C8; --edge: #6B7F73; --btn: #07130C; --btn-ink: #FFFFFF; --tabs: #07130C; --tabs-ink: #FFFFFF;
   --wall: #4ADE80; --cast: rgba(6, 74, 34, .34); --lit: #FFFFFF; --lit-cast: #064A22; --link: #0B7A3B; --kerb: #26352D; --hair: transparent; --cat: #E5822A; --cat2: #B95F14; --road: #26352D; --dash: #FFFFFF; --post: #07130C; --flip: 1; }
 [data-scene="night"] { color-scheme: dark; --page: #0B120E; --ink: #EAF3ED; --soft: #A3B5A9; --paper: #121814; --panel: #1A231D; --rule: #2A372F; --edge: #66786C; --btn: #22C55E; --btn-ink: #0A0A0A; --tabs: #050705; --tabs-ink: #C9D6CE;
   --wall: #0A0A0A; --cast: transparent; --lit: #22C55E; --lit-cast: transparent; --link: #4ADE80; --kerb: #131E18; --hair: #2A372F; --cat: #C86F22; --cat2: #8A470F; --road: #1C2822; --dash: #C9D6CE; --post: #3B4A40; }
@@ -184,19 +184,19 @@ tbody th { font-weight: 700; width: 27%; } .cols2 tbody th { width: 36%; } tbody
   [data-kind="lost"] .top .wrap { display: block; min-height: 0; padding-block: 0 72px; } .tag404 { width: 130px; height: 214px; margin: 0 0 26px; margin-inline-start: 8px; } .tag404 i { height: 52px; } .tag404 b { inset: 40px 0 0; font-size: 62px; padding-top: 24px; background: radial-gradient(circle at 50% 22px, #07130C 6px, transparent 6.5px) var(--tag); clip-path: polygon(50% 0, 100% 44px, 100% 100%, 0 100%, 0 44px); } [data-kind="lost"] .top .wrap > div:first-child { position: relative; } [data-kind="lost"] .top .wrap { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0; }
   .kerb .wrap { padding-block: 16px; } .kerb nav { display: flex; flex-wrap: wrap; gap: 0 18px; } .kerb nav a { font-size: 16px; min-width: 44px; } .kerb p { margin-top: 10px; }
 }
+@media (max-width: 330px) { .head .btn { display: none; } }
+.tellus { position: relative; } .tellus a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; font-size: 17px; }
 @media (max-width: 400px) { .head .wrap { padding-inline: 14px; gap: 5px; } .head .btn { padding-inline: 9px; font-size: 15px; } .lang { padding-inline: 2px; } }
-@media (prefers-reduced-motion: no-preference) {
-  /* a pendulum: one push from rest, then every swing takes the same time and goes less far */
-  html:not(.wait) .hang, html:not(.wait) .tag404 { animation: hang 3.200s .15s cubic-bezier(.37, 0, .63, 1); } html:not(.wait) .hang.again { animation-name: hang2; }
-  @keyframes hang { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 9% { transform: rotate(8deg); } 25% { transform: rotate(-5.500deg); } 41% { transform: rotate(3.600deg); } 57% { transform: rotate(-2.200deg); } 73% { transform: rotate(1.200deg); } 88% { transform: rotate(-.5deg); } 100% { transform: none; } }
-  @keyframes hang2 { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 9% { transform: rotate(-8deg); } 25% { transform: rotate(5.500deg); } 41% { transform: rotate(-3.600deg); } 57% { transform: rotate(2.200deg); } 73% { transform: rotate(-1.200deg); } 88% { transform: rotate(.5deg); } 100% { transform: none; } }
-  /* to another row the tab doesn't slide over the names in between: it goes down here and comes up there */
-  .thumb.up { animation: up .3s .06s cubic-bezier(.22, 1, .36, 1) backwards; } .thumb.down { animation: down .16s ease-in both; } @keyframes up { from { opacity: 0; clip-path: inset(100% 0 0); } to { clip-path: inset(0); } } @keyframes down { from { clip-path: inset(0); } to { opacity: 0; clip-path: inset(100% 0 0); } }
-  .thumb.go { transition: transform .42s cubic-bezier(.3, .9, .3, 1); } .docs.live a { transition: color .3s; }
-  .come { animation: come .34s cubic-bezier(.22, 1, .36, 1); } @keyframes come { from { opacity: 0; transform: translateX(var(--from, 0)); } } ::view-transition-group(root) { animation-duration: .35s; }
-  .path > i.go { animation: road 2.400s cubic-bezier(.45, 0, .55, 1); } @keyframes road { 0% { opacity: 1; transform: none; } 96% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--far, 0)); } }
-}
-@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+/* a pendulum: one push from rest, then every swing takes the same time and goes less far */
+html:not(.wait) .hang, html:not(.wait) .tag404 { animation: hang 3.200s .15s cubic-bezier(.37, 0, .63, 1); } html:not(.wait) .hang.again { animation-name: hang2; }
+@keyframes hang { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 9% { transform: rotate(8deg); } 25% { transform: rotate(-5.500deg); } 41% { transform: rotate(3.600deg); } 57% { transform: rotate(-2.200deg); } 73% { transform: rotate(1.200deg); } 88% { transform: rotate(-.5deg); } 100% { transform: none; } }
+@keyframes hang2 { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); } 9% { transform: rotate(-8deg); } 25% { transform: rotate(5.500deg); } 41% { transform: rotate(-3.600deg); } 57% { transform: rotate(2.200deg); } 73% { transform: rotate(-1.200deg); } 88% { transform: rotate(.5deg); } 100% { transform: none; } }
+/* to another row the tab doesn't slide over the names in between: it goes down here and comes up there */
+.thumb.up { animation: up .3s .06s cubic-bezier(.22, 1, .36, 1) backwards; } .thumb.down { animation: down .16s ease-in both; } @keyframes up { from { opacity: 0; clip-path: inset(100% 0 0); } to { clip-path: inset(0); } } @keyframes down { from { clip-path: inset(0); } to { opacity: 0; clip-path: inset(100% 0 0); } }
+.thumb.go { transition: transform .42s cubic-bezier(.3, .9, .3, 1); } .docs.live a { transition: color .3s; }
+.come { animation: come .34s cubic-bezier(.22, 1, .36, 1); } @keyframes come { from { opacity: 0; transform: translateX(var(--from, 0)); } } ::view-transition-group(root) { animation-duration: .35s; }
+.path > i.go { animation: road 2.400s cubic-bezier(.45, 0, .55, 1); } @keyframes road { 0% { opacity: 1; transform: none; } 96% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--far, 0)); } }
+.nomove, .nomove *, .nomove ::before, .nomove ::after { transition: none !important; animation: none !important; }
 @media print {
   :root { --page: #fff !important; --paper: #fff !important; --ink: #000 !important; --soft: #333 !important; } body { font-size: 11pt; line-height: 1.55; background: #fff; } .head, .skip, .docs, .toc, .kerb, .blade, .place, .said, .week, .tag404, .ways, .path svg, .path > i, .path > li::after { display: none !important; }
   .top, [data-scene] .top { background: none; } .top .wrap, .text { padding-block: 0 !important; min-height: 0 !important; } .text { padding: 0 !important; } h1 { font-size: 26pt; color: #000 !important; text-shadow: none !important; } .paper { margin: 0; box-shadow: none; } .paper::before, .paper::after { display: none !important; } .sheet { display: block; } .part { padding: 12pt 0 0; break-inside: auto; } .part h2, tbody th { break-after: avoid; } .part h2 { font-size: 15pt; } tr, li { break-inside: avoid; }

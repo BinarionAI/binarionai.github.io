@@ -4,7 +4,7 @@
 (function () {
   var root = document.documentElement, b = document.querySelector("button.lang"), all = function (q, n) { return [].slice.call((n || document).querySelectorAll(q)); }, en = function () { return root.lang === "en"; };
   /* the day and night switch: the choice holds for this tab, here and on the home page */
-  var door = document.querySelector(".door"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  var door = document.querySelector(".door"), still = STILL;
   function light(night) { root.setAttribute("data-scene", night ? "night" : "day"); if (door) door.setAttribute("aria-checked", night); document.querySelector("meta[name=theme-color]").content = night ? "#0A0A0A" : "#4ADE80"; }
   light(root.getAttribute("data-scene") === "night");
   if (door) door.onclick = function () {
@@ -119,10 +119,10 @@
   var spots = function () { return all(".part, .stops > div").filter(function (p) { return p.offsetHeight; }); };
   var later; function save() {
     clearTimeout(later); if (window.PLACE) return; var list = spots(), i = list.length - 1; while (i > 0 && list[i].getBoundingClientRect().top > 1) i--; if (!list[i]) return;
-    try { history.replaceState(Object.assign({}, history.state, { y: scrollY, open: folds(), part: i, far: list[i].getBoundingClientRect().top }), ""); } catch (e) {}
+    try { history.replaceState(Object.assign({}, history.state, { y: scrollY, open: folds(), part: i, name: list[i].id, far: list[i].getBoundingClientRect().top }), ""); } catch (e) {}
   }      // leaving, and also a moment after every stop: Chrome does not always keep what is saved while a page is being refreshed
   addEventListener("pagehide", save); addEventListener("scroll", function () { clearTimeout(later); later = setTimeout(save, 250); }, { passive: true }); document.addEventListener("toggle", function () { clearTimeout(later); later = setTimeout(save, 60); }, true);
-  window.PLACE = function () { window.PLACE = null; var s = history.state; if (s && s.open) folds(s.open); var p = s && s.part >= 0 && scrollY > 4 && spots()[s.part]; if (p) scrollBy({ top: p.getBoundingClientRect().top - s.far, behavior: "instant" }); };
+  window.PLACE = function () { window.PLACE = null; var s = history.state; if (s && s.open) folds(s.open); var list = spots(), p = s && s.part >= 0 && s.y > 4 && (s.name ? list.filter(function (n) { return n.id === s.name; })[0] : list[s.part]); if (p) scrollBy({ top: p.getBoundingClientRect().top - s.far, behavior: "instant" }); };
   var hang = document.querySelector(".hang"); if (hang) hang.addEventListener("pointerenter", function () { if (hang.getAnimations && !hang.getAnimations().length) ring(); });      // touch the sign and it swings
   walls(); arrive();
 

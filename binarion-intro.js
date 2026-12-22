@@ -62,7 +62,7 @@
 
     if (opts.fold) { el.style.opacity = ""; el.style.transform = ""; el.style.filter = ""; el.style.clipPath = "";
                      el.getAnimations().forEach(function (a) { a.cancel(); }); opts.fold.getAnimations().forEach(function (a) { a.cancel(); }); }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if ((window.STILL || matchMedia("(prefers-reduced-motion: reduce)")).matches) {
       for (var j = 0; j < TO.length; j++) {
         var c = span("bx-ch in" + (j === 3 || j === 5 ? " bx-lit" : ""), TO[j]);
         el.appendChild(c);
