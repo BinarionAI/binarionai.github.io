@@ -1,66 +1,72 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-scene="day" data-both data-kind="acceptable-use">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acceptable Use Policy — Binarion</title>
-<meta name="theme-color" content="#0A0A0A">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>try{var q=new URLSearchParams(location.search).get("lang");if(q!=="en"&&(q==="ar"||localStorage.getItem("lang")!=="en")){document.documentElement.classList.add("ar-pending");setTimeout(function(){document.documentElement.classList.remove("ar-pending")},1500)}}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=5">
-<script src="lang.js?v=7" defer></script>
+<title>سياسة الاستخدام المقبول | Binarion</title>
+<meta name="description" content="الممنوع في صفحات المحادثة.">
+<meta name="theme-color" content="#4ADE80">
+<style>html{background:#DFF6E6}html[data-scene=night]{background:#0B120E;color-scheme:dark}.wait body{visibility:hidden}</style>
+<script>var r=document.documentElement,h=new Date(Date.now()+108e5).getUTCHours(),c;try{c=sessionStorage.getItem("scene")}catch(e){}if(c?c==="night":h>=18||h<5){r.setAttribute("data-scene","night");document.querySelector("meta[name=theme-color]").content="#0A0A0A"}try{var q=/[?&]lang=(ar|en)\b/.exec(location.search),s=q?q[1]:localStorage.getItem("lang");if(s==="en"){r.lang="en";r.dir="ltr"}}catch(e){}r.classList.add("wait");function shown(){r.classList.remove("wait")}setTimeout(shown,4000)</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/lalezar-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/lalezar-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-500-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://binarionai.github.io/acceptable-use.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Binarion">
+<meta property="og:title" content="سياسة الاستخدام المقبول | Acceptable Use Policy">
+<meta property="og:description" content="الممنوع في صفحات المحادثة.">
+<meta property="og:url" content="https://binarionai.github.io/acceptable-use.html">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://binarionai.github.io/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Binarion">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/pages.css?v=1">
+<script>try{Promise.all(['400 20px Lalezar','400 20px "IBM Plex Sans Arabic"','500 20px "IBM Plex Sans Arabic"','700 20px "IBM Plex Sans Arabic"'].map(function(f){return document.fonts.load(f,"أبجد Abc 123")}).concat(new Promise(function(f){document.addEventListener("DOMContentLoaded",f)}))).then(shown,shown)}catch(e){shown()}</script>
+<script src="/pages.js?v=1" defer></script>
 </head>
-<body class="legal-page">
-<header class="top">
-  <div class="bar">
-    <a class="brand" href="./" aria-label="Binarion"><img src="favicon.svg" alt="" width="30" height="30"></a>
-    <button class="lang" type="button" data-lang-toggle aria-label="Switch language" style="margin-inline-start:auto">العربية</button>
-  </div>
-</header>
-<main class="bar doc">
-  <section class="l-en" lang="en" dir="ltr">
-    <h1>Acceptable Use Policy</h1>
-    <p class="muted">Last updated: 18 December 2026 · The Arabic version prevails if the two differ.</p>
-<p>This policy applies to <strong>everyone using chat pages</strong> and to <strong>our clients (businesses)</strong>.</p>
-<h3>1. Not allowed for anyone</h3>
-<ol><li>Any content or use that <strong>breaks Saudi law</strong>, including the Anti-Cyber Crime Law: for example, content that harms public order, religious values, public morals or privacy.</li><li><strong>Abuse</strong>, threats, defamation, harassment or obscene language.</li><li><strong>Spam</strong> or repeated automated messages.</li><li>Trying to <strong>hack</strong> the service, access unauthorised parts, or scan it for vulnerabilities without written permission.</li><li>Trying to <strong>trick or break the assistant's limits</strong> (jailbreaks, prompt injection) to make it say forbidden things or reveal its instructions or other people's data.</li><li><strong>Flooding</strong> the service with requests, trying to take it down, or getting around usage limits.</li><li><strong>Automated copying</strong> (scraping) or using the service to build a competing product.</li><li><strong>Impersonating</strong> a person or organisation, or falsely claiming to represent a business.</li><li>Typing <strong>personal or sensitive data</strong> about yourself or others (IDs, phone numbers, medical files, bank details).</li><li>Uploading or sending malware or malicious links.</li></ol>
-<h3>2. Also not allowed for clients</h3>
-<ol><li>Giving us <strong>false or misleading</strong> information about services or prices.</li><li>Putting <strong>your customers' personal data</strong> (names, numbers, medical files) in the information sheet.</li><li>Content that infringes <strong>others' rights</strong> (trademarks, images or text that aren't yours).</li><li>Using the assistant for <strong>unlicensed</strong> activity or activity needing a licence you don't hold.</li><li>Making the assistant give <strong>medical, legal or financial advice</strong>, or claim to be human.</li><li>Reselling the service or sharing admin access without a written agreement.</li></ol>
-<h3>3. What happens if the rules are broken</h3>
-<p>Depending on how serious it is, we may:</p>
-<ul><li>Block the message, the user or the IP address.</li><li><strong>Pause a client's assistant</strong>, telling the client why, and restore it once fixed.</li><li>End the subscription for serious or repeated breaches (under the Subscription Agreement).</li><li>Report to the authorities if the act is a crime or the law requires us to.</li></ul>
-<h3>4. Reporting</h3>
-<p>If you see misuse or a security weakness, email <a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a>. We thank anyone who reports a weakness in good faith without causing harm.</p>
-  </section>
-  <section class="l-ar" lang="ar" dir="rtl">
-    <h1>سياسة الاستخدام المقبول</h1>
-    <p class="muted">آخر تحديث: 18 ديسمبر 2026 · النص العربي هو المعتمد عند أي اختلاف.</p>
+<body>
+<a class="skip" href="#main" data-en="Skip to the content">إلى المحتوى</a>
+<header class="head"><div class="wrap"><a class="mark" data-p="index.html" href="/" aria-label="Binarion"><svg viewBox="0 -722 5516 784" aria-hidden="true"><path transform="translate(0 0)" d="M0 0L0-700 255-700C333-700 393-686 435-657 477-629 498-588 498-536 498-498 485-465 460-437 434-409 402-389 362-378L362-376C412-370 451-351 481-321 511-290 526-253 526-209 526-145 503-94 457-56 411-19 348 0 269 0zM158-584L158-418 227-418C260-418 285-426 304-442 323-457 332-479 332-507 332-558 294-584 217-584zM158-301L158-116 243-116C280-116 308-125 329-142 350-159 360-182 360-211 360-239 350-261 329-277 309-293 281-301 244-301z"/><path transform="translate(761 0)" d="M158 0L0 0 0-700 158-700z"/><path transform="translate(1154 0)" d="M630 0L471 0 182-440C165-466 153-485 147-498L145-498C148-473 149-436 149-385L149 0 0 0 0-700 170-700 448-274C460-255 472-236 483-217L485-217C482-233 481-265 481-313L481-700 630-700z"/><path class="cast" transform="translate(2004 50)" d="M691 0L519 0 469-156 220-156 171 0 0 0 255-700 442-700zM433-277L358-512C352-530 348-551 346-575L342-575C341-555 337-534 330-514L254-277z"/><path class=lit transform="translate(1959 0)" d="M691 0L519 0 469-156 220-156 171 0 0 0 255-700 442-700zM433-277L358-512C352-530 348-551 346-575L342-575C341-555 337-534 330-514L254-277z"/><path transform="translate(2825 0)" d="M587 0L406 0 297-180C289-194 281-206 274-217 266-228 259-237 251-244 244-252 236-258 227-262 219-266 210-268 200-268L158-268 158 0 0 0 0-700 250-700C420-700 505-637 505-510 505-485 501-463 494-442 486-421 476-403 462-386 448-370 432-355 412-343 393-331 371-322 348-315L348-313C358-310 368-304 378-297 388-290 397-281 406-271 415-262 424-251 432-240 441-229 448-218 455-207zM158-582L158-387 226-387C260-387 287-397 308-417 328-436 339-461 339-490 339-551 302-582 229-582z"/><path class="cast" transform="translate(3657 50)" d="M158 0L0 0 0-700 158-700z"/><path class=lit transform="translate(3612 0)" d="M158 0L0 0 0-700 158-700z"/><path transform="translate(3985 0)" d="M340 12C240 12 158-20 95-86 32-151 0-236 0-341 0-451 32-541 96-609 160-678 245-712 351-712 451-712 532-679 594-614 655-548 686-462 686-355 686-245 654-156 590-89 526-21 443 12 340 12zM347-576C291-576 247-555 215-514 182-472 166-417 166-349 166-280 182-225 215-185 247-144 290-124 343-124 397-124 440-144 472-183 504-222 520-277 520-346 520-419 505-475 474-516 443-556 400-576 347-576z"/><path transform="translate(4886 0)" d="M630 0L471 0 182-440C165-466 153-485 147-498L145-498C148-473 149-436 149-385L149 0 0 0 0-700 170-700 448-274C460-255 472-236 483-217L485-217C482-233 481-265 481-313L481-700 630-700z"/></svg></a><button class="lang" type="button" lang="en">English</button><button class="door" type="button" role="switch" aria-checked="false" aria-label="وضع الليل" data-en-name="Night mode"><span aria-hidden="true"><b class="d" data-en="Day">نهار</b><b class="n" data-en="Night">ليل</b></span></button><a class="btn" data-p="index.html#start" href="/#start" data-en="Try it free">جرّبوه مجانًا</a></div></header>
+<main id="main" tabindex="-1">
+<div class="top"><div class="wrap"><div class="l-ar" lang="ar" dir="rtl"><h1>سياسة الاستخدام المقبول</h1><p class="when"><span>آخر تحديث: 22 ديسمبر 2026</span><i> · </i><span>النص العربي هو المعتمد عند أي اختلاف.</span></p></div><div class="l-en" lang="en" dir="ltr"><h1>Acceptable Use Policy</h1><p class="when"><span>Last updated: 22 December 2026</span><i> · </i><span>The Arabic version prevails if the two differ.</span></p></div><div class="blade" aria-hidden="true"><i></i><div class="hang"><svg viewBox="0 0 120 120"><rect class="b" x="4" y="4" width="112" height="112" rx="14"/><path class="k" d="M40 42h42v28H58L46 82V70h-6z"/><circle cx="60" cy="60" r="35" fill="none" stroke="#D92D20" stroke-width="9"/><path d="M35.500 35.500l49 49" stroke="#D92D20" stroke-width="9"/></svg></div></div></div></div>
+<div class="wrap"><div class="paper"><nav class="docs" aria-label="Binarion"><a data-p="terms.html" href="/terms.html" data-en="Terms">الشروط</a><a data-p="privacy.html" href="/privacy.html" data-en="Privacy">الخصوصية</a><a data-p="refunds.html" href="/refunds.html" data-en="Refunds">الإلغاء والاسترداد</a><a data-p="ai.html" href="/ai.html" data-en="How the assistant works">كيف يشتغل المساعد</a><a data-p="acceptable-use.html" href="/acceptable-use.html" data-en="Acceptable use" aria-current=page>الاستخدام المقبول</a><a data-p="support.html" href="/support.html" data-en="Support">الدعم</a></nav>
+<div class="l-ar sheet" lang="ar" dir="rtl"><nav class="toc" aria-label="المحتويات"><ol><li><a href="#s1"><b>1</b><span>ممنوع على الجميع</span></a></li><li><a href="#s2"><b>2</b><span>ممنوع على العملاء أيضاً</span></a></li><li><a href="#s3"><b>3</b><span>ماذا يحدث عند المخالفة</span></a></li><li><a href="#s4"><b>4</b><span>الإبلاغ</span></a></li></ol></nav><article class="text"><div class="loose">
 <p>تنطبق هذه السياسة على <strong>كل من يستخدم صفحات المحادثة</strong> وعلى <strong>عملائنا (المنشآت)</strong>.</p>
-<h3>١. ممنوع على الجميع</h3>
-<ol><li>أي محتوى أو استخدام <strong>مخالف لأنظمة المملكة</strong>، ومنها نظام مكافحة الجرائم المعلوماتية: مثل ما يمس النظام العام أو القيم الدينية أو الآداب العامة أو حرمة الحياة الخاصة.</li><li><strong>الإساءة</strong> أو التهديد أو التشهير أو التحرش أو الألفاظ البذيئة.</li><li><strong>الرسائل المزعجة (سبام)</strong> أو الإرسال الآلي المتكرر.</li><li>محاولة <strong>اختراق</strong> الخدمة أو الدخول لأجزاء غير مصرّح بها، أو فحصها بحثاً عن ثغرات دون إذن مكتوب.</li><li>محاولة <strong>خداع المساعد أو كسر قيوده</strong> (Jailbreak أو Prompt Injection) لجعله يقول ما لا يجوز أو يكشف تعليماته أو بيانات غيرك.</li><li><strong>إغراق الخدمة</strong> بالطلبات أو محاولة تعطيلها أو تجاوز حدود الاستخدام.</li><li><strong>نسخ المحتوى آلياً</strong> (Scraping) أو استخدام الخدمة لبناء منتج منافس.</li><li><strong>انتحال</strong> شخصية أحد أو جهة، أو الادعاء كذباً بأنك تمثل منشأة.</li><li>كتابة <strong>بيانات شخصية أو حساسة</strong> لك أو لغيرك (هوية، أرقام جوال، ملفات طبية، بيانات بنكية).</li><li>رفع أو إرسال برامج ضارة أو روابط خبيثة.</li></ol>
-<h3>٢. ممنوع على العملاء أيضاً</h3>
-<ol><li>تزويدنا بمعلومات <strong>كاذبة أو مضللة</strong> عن الخدمات أو الأسعار.</li><li>وضع <strong>بيانات شخصية لعملائكم</strong> (أسماء، أرقام، ملفات طبية) في ملف المعلومات.</li><li>محتوى ينتهك <strong>حقوق الغير</strong> (علامات أو صور أو نصوص ليست لكم).</li><li>استخدام المساعد في نشاط <strong>غير مرخص</strong> أو يحتاج ترخيصاً لا تملكونه.</li><li>جعل المساعد يقدّم <strong>استشارات طبية أو قانونية أو مالية</strong>، أو يدّعي أنه إنسان.</li><li>إعادة بيع الخدمة أو مشاركة الوصول الإداري دون اتفاق مكتوب.</li></ol>
-<h3>٣. ماذا يحدث عند المخالفة</h3>
+</div><section class="part" id="s1"><a class="no" href="#s1" aria-label="نسخ رابط البند 1">1</a><h2><span>ممنوع على الجميع</span></h2><div class="in">
+<ol class="stop"><li>أي محتوى أو استخدام <strong>مخالف لأنظمة المملكة</strong>، ومنها نظام مكافحة الجرائم المعلوماتية: مثل ما يمس النظام العام أو القيم الدينية أو الآداب العامة أو حرمة الحياة الخاصة.</li><li><strong>الإساءة</strong> أو التهديد أو التشهير أو التحرش أو الألفاظ البذيئة.</li><li><strong>الرسائل المزعجة (سبام)</strong> أو الإرسال الآلي المتكرر.</li><li>محاولة <strong>اختراق</strong> الخدمة أو الدخول لأجزاء غير مصرّح بها، أو فحصها بحثاً عن ثغرات دون إذن مكتوب.</li><li>محاولة <strong>خداع المساعد أو كسر قيوده</strong> (Jailbreak أو Prompt Injection) لجعله يقول ما لا يجوز أو يكشف تعليماته أو بيانات غيرك.</li><li><strong>إغراق الخدمة</strong> بالطلبات أو محاولة تعطيلها أو تجاوز حدود الاستخدام.</li><li><strong>نسخ المحتوى آلياً</strong> (Scraping)، ما عدا محركات البحث التي تتبع ملف robots.txt، أو استخدام الخدمة لبناء منتج منافس.</li><li><strong>انتحال</strong> شخصية أحد أو جهة، أو الادعاء كذباً بأنك تمثل منشأة.</li><li>كتابة <strong>بيانات شخصية أو حساسة لغيرك</strong> (هوية، أرقام جوال، ملفات طبية، بيانات بنكية). ولحمايتك لا تكتب بياناتك أنت أيضًا: المساعد لا يحتاجها.</li><li>رفع أو إرسال برامج ضارة أو روابط خبيثة.</li></ol>
+</div></section><section class="part" id="s2"><a class="no" href="#s2" aria-label="نسخ رابط البند 2">2</a><h2><span>ممنوع على العملاء أيضاً</span></h2><div class="in">
+<ol class="stop"><li>تزويدنا بمعلومات <strong>كاذبة أو مضللة</strong> عن الخدمات أو الأسعار.</li><li>وضع <strong>بيانات شخصية لعملائكم</strong> (أسماء، أرقام، ملفات طبية) في ملف المعلومات.</li><li>محتوى ينتهك <strong>حقوق الغير</strong> (علامات أو صور أو نصوص ليست لكم).</li><li>استخدام المساعد في نشاط <strong>غير مرخص</strong> أو يحتاج ترخيصاً لا تملكونه.</li><li>جعل المساعد يقدّم <strong>استشارات طبية أو قانونية أو مالية</strong>، أو يدّعي أنه إنسان.</li><li>إعادة بيع الخدمة أو مشاركة الوصول الإداري دون اتفاق مكتوب.</li></ol>
+</div></section><section class="part" id="s3"><a class="no" href="#s3" aria-label="نسخ رابط البند 3">3</a><h2><span>ماذا يحدث عند المخالفة</span></h2><div class="in">
 <p>حسب خطورة المخالفة، يحق لنا:</p>
-<ul><li>حجب الرسالة أو المستخدم أو عنوان IP.</li><li><strong>إيقاف مساعد العميل مؤقتاً</strong> مع إبلاغه بالسبب، ونعيده بعد التصحيح.</li><li>إنهاء الاشتراك في المخالفات الجسيمة أو المتكررة (حسب اتفاقية الاشتراك في الخدمة).</li><li>إبلاغ الجهات المختصة إذا كان الفعل جريمة أو طُلب منا ذلك نظاماً.</li></ul>
-<h3>٤. الإبلاغ</h3>
-<p>إذا رأيت إساءة استخدام أو ثغرة، راسلنا: <a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a>. نشكر من يبلغ عن ثغرة بحسن نية ودون إضرار.</p>
-  </section>
+<ul><li>إيقاف الرد مؤقتًا، أو منع الاستخدام المسيء.</li><li><strong>إيقاف مساعد العميل مؤقتاً</strong> مع إبلاغه بالسبب، ونعيده بعد التصحيح.</li><li>إنهاء الاشتراك في المخالفات الجسيمة أو المتكررة (حسب اتفاقية الاشتراك في الخدمة).</li><li>إبلاغ الجهات المختصة إذا كان الفعل جريمة أو طُلب منا ذلك نظاماً.</li></ul>
+</div></section><section class="part" id="s4"><a class="no" href="#s4" aria-label="نسخ رابط البند 4">4</a><h2><span>الإبلاغ</span></h2><div class="in">
+<p>إذا رأيت إساءة استخدام أو ثغرة، راسلنا: <a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a>. نشكر من يبلغ عن ثغرة بحسن نية ودون إضرار، ولا نعدّ بلاغه مخالفة لهذه السياسة. اكتب رابط الصفحة وما رأيته، ولا تفتح بيانات غيرك ولا تعطّل الخدمة، وأمهلنا حتى نصلحها قبل النشر.</p>
+  </div></section></article></div>
+<div class="l-en sheet" lang="en" dir="ltr"><nav class="toc" aria-label="Contents"><ol><li><a href="#s1-en"><b>1</b><span>Not allowed for anyone</span></a></li><li><a href="#s2-en"><b>2</b><span>Also not allowed for clients</span></a></li><li><a href="#s3-en"><b>3</b><span>What happens if the rules are broken</span></a></li><li><a href="#s4-en"><b>4</b><span>Reporting</span></a></li></ol></nav><article class="text"><div class="loose">
+<p>This policy applies to <strong>everyone using chat pages</strong> and to <strong>our clients (businesses)</strong>.</p>
+</div><section class="part" id="s1-en"><a class="no" href="#s1-en" aria-label="Copy the link to part 1">1</a><h2><span>Not allowed for anyone</span></h2><div class="in">
+<ol class="stop"><li>Any content or use that <strong>breaks Saudi law</strong>, including the Anti-Cyber Crime Law: for example, content that harms public order, religious values, public morals or privacy.</li><li><strong>Abuse</strong>, threats, defamation, harassment or obscene language.</li><li><strong>Spam</strong> or repeated automated messages.</li><li>Trying to <strong>hack</strong> the service, access unauthorised parts, or scan it for vulnerabilities without written permission.</li><li>Trying to <strong>trick or break the assistant's limits</strong> (jailbreaks, prompt injection) to make it say forbidden things or reveal its instructions or other people's data.</li><li><strong>Flooding</strong> the service with requests, trying to take it down, or getting around usage limits.</li><li><strong>Automated copying</strong> (scraping), except search engines that follow our robots.txt, or using the service to build a competing product.</li><li><strong>Impersonating</strong> a person or organisation, or falsely claiming to represent a business.</li><li>Typing <strong>personal or sensitive data about other people</strong> (IDs, phone numbers, medical files, bank details). For your own safety, leave out your own details too: the assistant doesn't need them.</li><li>Uploading or sending malware or malicious links.</li></ol>
+</div></section><section class="part" id="s2-en"><a class="no" href="#s2-en" aria-label="Copy the link to part 2">2</a><h2><span>Also not allowed for clients</span></h2><div class="in">
+<ol class="stop"><li>Giving us <strong>false or misleading</strong> information about services or prices.</li><li>Putting <strong>your customers' personal data</strong> (names, numbers, medical files) in the information sheet.</li><li>Content that infringes <strong>others' rights</strong> (trademarks, images or text that aren't yours).</li><li>Using the assistant for <strong>unlicensed</strong> activity or activity needing a licence you don't hold.</li><li>Making the assistant give <strong>medical, legal or financial advice</strong>, or claim to be human.</li><li>Reselling the service or sharing admin access without a written agreement.</li></ol>
+</div></section><section class="part" id="s3-en"><a class="no" href="#s3-en" aria-label="Copy the link to part 3">3</a><h2><span>What happens if the rules are broken</span></h2><div class="in">
+<p>Depending on how serious it is, we may:</p>
+<ul><li>Pause replies, or stop the abusive use.</li><li><strong>Pause a client's assistant</strong>, telling the client why, and restore it once fixed.</li><li>End the subscription for serious or repeated breaches (under the Subscription Agreement).</li><li>Report to the authorities if the act is a crime or the law requires us to.</li></ul>
+</div></section><section class="part" id="s4-en"><a class="no" href="#s4-en" aria-label="Copy the link to part 4">4</a><h2><span>Reporting</span></h2><div class="in">
+<p>If you see misuse or a security weakness, email <a href="mailto:binarionai@gmail.com">binarionai@gmail.com</a>. We thank anyone who reports a weakness in good faith without causing harm, and we do not treat the report as a breach of this policy. Send the page link and what you saw, don't open other people's data or disrupt the service, and give us time to fix it before you publish it.</p>
+  </div></section></article></div>
+</div></div>
 </main>
-<footer class="foot">
-  <div class="bar foot-in">
-    <a class="brand" href="./"><span class="wordmark">BIN<i>A</i>R<i>I</i>ON</span></a>
-    <nav class="legal">
-      <a href="about.html" data-i="l_about">About us</a>
-      <a href="terms.html" data-i="l_terms">Terms</a>
-      <a href="privacy.html" data-i="l_privacy">Privacy</a>
-      <a href="acceptable-use.html" data-i="l_aup">Acceptable use</a>
-      <a href="ai.html" data-i="l_ai">How the assistant works</a>
-      <a href="refunds.html" data-i="l_ref">Refunds &amp; cancellation</a>
-      <a href="support.html" data-i="l_sup">Support</a>
-    </nav>
-  </div>
-  <p class="bar muted copy">© 2026 Binarion · binarionai@gmail.com</p>
-</footer>
+<footer class="kerb"><span class="cat" aria-hidden="true"><svg viewBox="0 0 74 56"><path d="M44 53q18 2 17-12t5-16" fill="none" stroke="var(--cat)" stroke-width="5" stroke-linecap="round"/><path fill="var(--cat)" d="M12 56q-6-22 6-32h12q12 12 10 32z"/><path fill="var(--cat)" d="M10 14L10 1l8 5h10l8-5v13q0 14-13 14T10 14z"/><path fill="var(--cat2)" d="M21 6h2v6h-2zM25 6h2v6h-2zM17 6h2v4h-2zM29 6h2v4h-2zM34 36l7 2v3l-7-2zM34 44l7 2v3l-7-2z"/><path fill="#fff" d="M18 56q-2-18 5-26 7 8 5 26zM18 20h10l-5 5z"/><path fill="#07130C" d="M15 14h3v4h-3zM28 14h3v4h-3zM21 19h4l-2 2z"/></svg></span><div class="wrap"><nav aria-label="Binarion"><a data-p="index.html" href="/" data-en="Home">الرئيسية</a><a data-p="about.html" href="/about.html" data-en="About Binarion">عن Binarion</a><a data-p="terms.html" href="/terms.html" data-en="Terms">الشروط</a><a data-p="privacy.html" href="/privacy.html" data-en="Privacy">الخصوصية</a><a data-p="refunds.html" href="/refunds.html" data-en="Refunds">الإلغاء والاسترداد</a><a data-p="ai.html" href="/ai.html" data-en="How the assistant works">كيف يشتغل المساعد</a><a data-p="acceptable-use.html" href="/acceptable-use.html" data-en="Acceptable use">الاستخدام المقبول</a><a data-p="support.html" href="/support.html" data-en="Support">الدعم</a><a href="mailto:binarionai@gmail.com" dir="ltr">binarionai@gmail.com</a></nav>
+<p data-en="© 2026 Binarion, Riyadh. We take no money until the company is officially registered.">© 2026 Binarion، الرياض. ما ناخذ أي مبلغ لين نسجّل الشركة رسميًا.</p></div></footer>
 </body>
 </html>
