@@ -79,7 +79,10 @@
   var docs = document.querySelector(".docs"), thumb, kept = {}, turn = 0, here = place_of(location.pathname);
   function place_of(p) { return p.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "") + ".html"; }
   function tab(f) { return docs && docs.querySelector('a[data-p="' + f + '"]'); }
-  function slide(go) { if (!thumb) return; var a = docs.querySelector("[aria-current]"); if (!go) thumb.classList.remove("go"); else { void thumb.offsetWidth; thumb.classList.add("go"); }
+  var row = 0;
+  function slide(go) { if (!thumb) return; var a = docs.querySelector("[aria-current]"), other = go && a.offsetTop !== row; row = a.offsetTop; thumb.classList.remove("up");
+    if (other) { var old = docs.insertBefore(thumb.cloneNode(), thumb); old.classList.remove("go"); old.classList.add("down"); setTimeout(function () { old.remove(); }, 200); go = false; }
+    if (!go) thumb.classList.remove("go"); else { void thumb.offsetWidth; thumb.classList.add("go"); } if (other) { void thumb.offsetWidth; thumb.classList.add("up"); }
     thumb.style.width = a.offsetWidth + "px"; thumb.style.height = a.offsetHeight + "px"; thumb.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)"; }
   function get(f) { return kept[f] || (kept[f] = fetch("/" + f).then(function (r) { if (!r.ok) throw 0; return r.text(); }).catch(function (e) { delete kept[f]; throw e; })); }
   function ring(back) { var h = document.querySelector(".hang"); if (!h) return; h.classList.remove("again"); h.style.animation = "none"; void h.offsetWidth; h.style.animation = ""; if (back) h.classList.add("again"); }
@@ -109,6 +112,14 @@
     var ahead = function () { var c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType))) return; all("a", docs).forEach(function (a) { var f = a.getAttribute("data-p"); if (f !== here) get(f).catch(function () {}); }); };      // the other five are small: ready before anyone presses
     addEventListener("load", function () { setTimeout(ahead, 700); });
   }
+  /* a refresh, or back from another page: the same line at the same height, also when our letters came late. Kept in this page's own entry in the
+     browser's history, like the number of pixels the browser keeps itself. */
+  var spots = function () { return all(".part, .stops > div").filter(function (p) { return p.offsetHeight; }); };
+  addEventListener("pagehide", function () {
+    var list = spots(), i = list.length - 1; while (i > 0 && list[i].getBoundingClientRect().top > 1) i--; if (!list[i]) return;
+    try { history.replaceState(Object.assign({}, history.state, { y: scrollY, part: i, far: list[i].getBoundingClientRect().top }), ""); } catch (e) {}
+  });
+  window.PLACE = function () { window.PLACE = null; var s = history.state, p = s && s.part >= 0 && scrollY > 4 && spots()[s.part]; if (p) scrollBy({ top: p.getBoundingClientRect().top - s.far, behavior: "instant" }); };
   var hang = document.querySelector(".hang"); if (hang) hang.addEventListener("pointerenter", function () { if (hang.getAnimations && !hang.getAnimations().length) ring(); });      // touch the sign and it swings
   arrive();
 
