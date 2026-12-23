@@ -36,7 +36,7 @@
     var u = navigator.userAgent, v = function (re) { var m = re.exec(u); return m && m[1] || ""; }, out = {}, set = [], net = navigator.connection || {}, c = v(/ Version\/([\d.]+)/), i;
     var iPad = /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1), ios = /iPhone|iPod/.test(u) || iPad, droid = /Android/.test(u), pv = String(more.platformVersion || "").split(".")[0];
     out.page = root.dataset.kind === "lost" ? "/404.html" : location.pathname; if (!/^\/[a-z0-9-]{0,40}(\.html)?$/.test(out.page)) delete out.page; if (/^[a-z0-9-]{1,20}$/.test(window.LASTTAP || "")) out.last = LASTTAP;
-    out.version = "2.4"; out.lang = root.lang === "en" ? "en" : "ar";
+    out.version = "2.5"; out.lang = root.lang === "en" ? "en" : "ar";
     out.device = (iPad ? "iPad" : ios ? "iPhone" : droid ? ("Android " + (pv || v(/Android (\d+)/)) + " " + (more.model || v(/Android [^;)]+; ([^;)]+)/))).replace(/ Build\/.*| (K|Mobile|Tablet)$/, "") : /Windows/.test(u) ? "Windows" : /Macintosh/.test(u) ? "Mac" : /CrOS/.test(u) ? "ChromeOS" : /Linux/.test(u) ? "Linux" : "").trim().slice(0, 60);
     if (ios && !c && v(/ OS (\d+_\d+)/)) out.device += " iOS " + v(/ OS (\d+_\d+)/).replace("_", "."); if (!out.device) delete out.device;
     var NAMES = [["Instagram app", /Instagram ([\d.]+)/], ["Snapchat app", /Snapchat\/([\d.]+)/], ["TikTok app", /(?:musical_ly|BytedanceWebview|TikTok)[_\/ ]?([\d.]*)/i], ["Facebook app", /FBAV\/([\d.]+)/], ["X app", /Twitter(?: for iPhone|Android)?\/?([\d.]*)/], ["Google app", /GSA\/([\d.]+)/],

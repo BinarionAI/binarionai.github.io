@@ -14,7 +14,7 @@ window.OOPS = []; addEventListener("error", function (e) { if (e.message && OOPS
 document.addEventListener("click", function (e) { var n = e.target.closest && !e.target.closest("[data-tell], footer") && e.target.closest("[id]"); if (n) window.LASTTAP = n.id; }, true);
 document.addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest("[data-tell]"), s; if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || !a.attachShadow) return;
-  e.preventDefault(); e.stopPropagation(); if (window.TELL) return TELL(a); if (a.wait) return; a.wait = true; s = document.createElement("script"); s.src = "/tell.js?v=2.4";
+  e.preventDefault(); e.stopPropagation(); if (window.TELL) return TELL(a); if (a.wait) return; a.wait = true; s = document.createElement("script"); s.src = "/tell.js?v=2.5";
   s.onload = function () { a.wait = false; TELL(a); }; s.onerror = function () { a.wait = false; s.remove(); location.href = a.href; }; document.head.appendChild(s);
 }, true);      // first of all: the documents slide to each other by their links (pages.js), and this one is not a document
 var r=document.documentElement,h=new Date(Date.now()+108e5).getUTCHours(),c;try{c=sessionStorage.getItem("scene")}catch(e){}if(c?c==="night":h>=18||h<5){r.setAttribute("data-scene","night");document.querySelector("meta[name=theme-color]").content="#0A0A0A"}try{var q=/[?&]lang=(ar|en)\b/.exec(location.search),s=q?q[1]:localStorage.getItem("lang");if(s==="en"){r.lang="en";r.dir="ltr"}}catch(e){}r.classList.add("wait");
@@ -62,9 +62,9 @@ BONES(history.state&&history.state.y>4||location.hash?"mid":"page");function sho
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Binarion">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/pages.css?v=2.4">
+<link rel="stylesheet" href="/pages.css?v=2.5">
 <script>try{Promise.all(['400 20px Lalezar','400 20px "IBM Plex Sans Arabic"','500 20px "IBM Plex Sans Arabic"','700 20px "IBM Plex Sans Arabic"'].map(function(f){return document.fonts.load(f,"أبجد Abc 123")}).concat(new Promise(function(f){document.addEventListener("DOMContentLoaded",f)}))).then(shown,shown)}catch(e){shown()}</script>
-<script src="/pages.js?v=2.4" defer></script>
+<script src="/pages.js?v=2.5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to the content">إلى المحتوى</a>
@@ -87,6 +87,6 @@ BONES(history.state&&history.state.y>4||location.hash?"mid":"page");function sho
 </div></div>
 </main>
 <footer class="kerb"><span class="cat" aria-hidden="true"><svg viewBox="0 0 74 56"><path d="M44 53q18 2 17-12t5-16" fill="none" stroke="var(--cat)" stroke-width="5" stroke-linecap="round"/><path fill="var(--cat)" d="M12 56q-6-22 6-32h12q12 12 10 32z"/><path fill="var(--cat)" d="M10 14L10 1l8 5h10l8-5v13q0 14-13 14T10 14z"/><path fill="var(--cat2)" d="M21 6h2v6h-2zM25 6h2v6h-2zM17 6h2v4h-2zM29 6h2v4h-2zM34 36l7 2v3l-7-2zM34 44l7 2v3l-7-2z"/><path fill="#fff" d="M18 56q-2-18 5-26 7 8 5 26zM18 20h10l-5 5z"/><path fill="#07130C" d="M15 14h3v4h-3zM28 14h3v4h-3zM21 19h4l-2 2z"/></svg></span><div class="wrap"><nav aria-label="Binarion"><a data-p="index.html" href="/" data-en="Home">الرئيسية</a><a data-p="about.html" href="/about.html" data-en="About Binarion">عن Binarion</a><a data-p="news.html" href="/news.html" data-en="What&#x27;s new">الجديد</a><a data-p="terms.html" href="/terms.html" data-en="Terms">الشروط</a><a data-p="privacy.html" href="/privacy.html" data-en="Privacy">الخصوصية</a><a data-p="refunds.html" href="/refunds.html" data-en="Refunds">الإلغاء والاسترداد</a><a data-p="ai.html" href="/ai.html" data-en="How the assistant works">كيف يشتغل المساعد</a><a data-p="acceptable-use.html" href="/acceptable-use.html" data-en="Acceptable use">الاستخدام المقبول</a><a data-p="support.html" href="/support.html" data-en="Support">الدعم</a><a href="mailto:binarionai@gmail.com" dir="ltr">binarionai@gmail.com</a><a data-tell data-p="support.html" href="/support.html" data-en="Problem or suggestion?">عندكم مشكلة أو اقتراح؟</a></nav>
-<p><span data-en="© 2026 Binarion, Riyadh. We take no money until the company is officially registered.">© 2026 Binarion، الرياض. ما ناخذ أي مبلغ لين نسجّل الشركة رسميًا.</span> <a class="ver" data-p="news.html" href="/news.html" data-en="Version 2.4">النسخة 2.4</a></p></div></footer>
+<p><span data-en="© 2026 Binarion, Riyadh. We take no money until the company is officially registered.">© 2026 Binarion، الرياض. ما ناخذ أي مبلغ لين نسجّل الشركة رسميًا.</span> <a class="ver" data-p="news.html" href="/news.html" data-en="Version 2.5">النسخة 2.5</a></p></div></footer>
 </body>
 </html>
