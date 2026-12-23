@@ -114,7 +114,7 @@ tbody th { font-weight: 700; width: 27%; } .cols2 tbody th { width: 36%; } tbody
 
 /* what's new: the version hangs on the sign, every part is one version */
 .vno { font: 400 62px/1 var(--display); fill: #07130C; } .in .date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 0; color: var(--soft); font-size: 17px; } .date b { background: var(--green); color: #07130C; font-size: 15px; line-height: 1.6; padding: 2px 12px; border-radius: 4px; }
-[data-kind="news"] .part h3 { margin-top: 24px; } .later { color: var(--soft); font-size: 16px; } .ver { white-space: nowrap; } [data-kind="news"] .no { font-size: 17px; padding-inline-start: 17px; } [data-kind="news"] .no::before { inset-inline-start: 9px; }
+[data-kind="news"] .part h3 { margin-top: 24px; } .tiny { margin-top: 18px; } .tiny summary { width: fit-content; font-size: 17px; font-weight: 700; line-height: 1.6; padding-block: 8px; padding-inline: 0 34px !important; } .tiny summary::after { top: 13px; width: 10px; height: 10px; border-width: 0 3px 3px 0; } .later { color: var(--soft); font-size: 16px; } .ver { white-space: nowrap; } [data-kind="news"] .no { font-size: 17px; padding-inline-start: 17px; } [data-kind="news"] .no::before { inset-inline-start: 9px; }
 
 /* ---- the place marker on a phone: where you are, and every other part one tap away (pages.js makes it) ---- */
 .place { position: fixed; z-index: 20; inset: 0 0 auto; transform: translateY(-110%); visibility: hidden; transition: transform .2s ease-out, visibility 0s .2s; } .place.on { transform: none; visibility: visible; transition: transform .2s ease-out; }
@@ -149,7 +149,24 @@ tbody th { font-weight: 700; width: 27%; } .cols2 tbody th { width: 36%; } tbody
 .kerb { position: relative; background: var(--kerb); color: #EAF3ED; } .kerb::before { content: ""; display: block; height: 44px; background: repeating-linear-gradient(90deg, #07130C 0 52px, #FFE14A 52px 104px) bottom / 100% 12px no-repeat, repeating-linear-gradient(90deg, #CFD8D0 0 86px, #B9C4BB 86px 88px); }
 [data-scene="night"] .kerb::before { background: repeating-linear-gradient(90deg, #060907 0 52px, #8E7D27 52px 104px) bottom / 100% 12px no-repeat, repeating-linear-gradient(90deg, #26322B 0 86px, #1C2620 86px 88px); }
 .cat { position: absolute; top: 0; inset-inline-end: max(28px, calc((100% - 1040px) / 2)); width: 44px; } .cat svg { display: block; width: 100%; }
-.kerb .wrap { padding-block: 30px 30px; } .kerb nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 26px; } .kerb a { color: inherit; display: flex; align-items: center; width: fit-content; min-height: 44px; min-width: 44px; font-weight: 500; font-size: 17px; text-decoration: none; } .kerb a:hover { text-decoration: underline; } .kerb p { margin-top: 18px; font-size: 15px; color: #C9D6CE; } .kerb :focus-visible { outline-color: currentColor; }
+/* the footer, the same on the home pages and the side pages: our accounts as white tiles, how to reach us, two lists of pages, one last line */
+.kerb .wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; align-items: start; padding-block: 40px 24px; }
+.kerb h2 { font: 700 17px/1.6 var(--text); color: #fff; margin: 0 0 8px; text-align: start; }
+.kerb a { display: flex; align-items: center; gap: 10px; width: fit-content; min-width: 44px; min-height: 44px; color: inherit; font-size: 17px; font-weight: 400; line-height: 1.4; text-decoration: none; }
+.kerb a:hover { text-decoration: underline; text-underline-offset: 5px; } .kerb :focus-visible { outline-color: currentColor; }
+.kerb svg.ic { flex: none; width: 22px; height: 22px; fill: currentColor; }
+.social { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 4px 0 14px; padding: 0; }
+.kerb .social a { justify-content: center; width: 50px; height: 50px; border-radius: 12px; background: #EAF3ED; color: #07130C; transition: background-color .15s; } .social svg.ic { width: 26px; height: 26px; }
+.kerb .social a:hover { background: #22C55E; } .kerb .social a:active { transform: scale(.94); }
+.reachby { display: flex; flex-wrap: wrap; column-gap: 26px; }
+.legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; font-size: 15px; line-height: 1.6; color: #C9D6CE; padding-top: 14px; margin: 0; background: linear-gradient(90deg, #fff 60%, transparent 0) top / 68px 4px round no-repeat; }
+[data-scene="night"] .legal { background-image: linear-gradient(90deg, #4E5D54 60%, transparent 0); } .kerb .legal a { font-size: 15px; white-space: nowrap; }
+@media (max-width: 900px) { .kerb .wrap { column-gap: 28px; } .social { gap: 8px; flex-wrap: nowrap; } .kerb .social a { width: 46px; height: 46px; } }
+@media (max-width: 640px) {
+  .kerb .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding-block: 18px 12px; } .reach { grid-column: 1 / -1; } .reach h2 { display: none; }
+  @media (max-width: 345px) { .social { flex-wrap: wrap; gap: 6px; } .kerb .wrap .social a { width: 45px; height: 45px; } }
+  .social { justify-content: space-between; margin: 0 0 8px; } .kerb .social a { width: 50px; height: 50px; } .kerb h2 { font-size: 16px; margin: 8px 0 0; } .kerb a { font-size: 16px; } .reachby { column-gap: 22px; } .legal { display: block; font-size: 14px; margin-top: 6px; padding-top: 12px; } .kerb .legal a { display: inline-flex; font-size: 14px; margin-block: -12px; margin-inline-start: 8px; }
+}
 
 @media (min-width: 961px) { .place { display: none; } }
 @media (min-width: 701px) { .in > table { width: calc(100% + 76px); margin-inline-start: -76px; } }
@@ -183,7 +200,6 @@ tbody th { font-weight: 700; width: 27%; } .cols2 tbody th { width: 36%; } tbody
   .stops { margin: 22px 0 56px; padding: 6px 22px 8px; border-radius: 14px; box-shadow: inset 0 0 0 4px #0B6B34, inset 0 0 0 7px #fff; } [data-scene="night"] .stops { box-shadow: inset 0 0 0 4px #0A4323, inset 0 0 0 7px #DDEBE2; } .stops::before, .stops::after { height: 56px; width: 12px; } .stops > div { padding: 18px 0 20px; gap: 12px; } .stops > div + div { border-top-width: 3px; } .stops p { font-size: 17px; margin-top: 2px; }
   .two > div { padding: 26px 18px 28px; } [data-kind="about"] .top .wrap { padding-bottom: 88px; } .roadh, .roadh + .lead { margin-inline: 10px; } .two > div:first-child p { font-size: 20px; } .lead { font-size: 19px; }
   [data-kind="lost"] .top .wrap { display: block; min-height: 0; padding-block: 0 72px; } .tag404 { width: 130px; height: 214px; margin: 0 0 26px; margin-inline-start: 8px; } .tag404 i { height: 52px; } .tag404 b { inset: 40px 0 0; font-size: 62px; padding-top: 24px; background: radial-gradient(circle at 50% 22px, #07130C 6px, transparent 6.5px) var(--tag); clip-path: polygon(50% 0, 100% 44px, 100% 100%, 0 100%, 0 44px); } [data-kind="lost"] .top .wrap > div:first-child { position: relative; } [data-kind="lost"] .top .wrap { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0; }
-  .kerb .wrap { padding-block: 16px; } .kerb nav { display: flex; flex-wrap: wrap; gap: 0 18px; } .kerb nav a { font-size: 16px; min-width: 44px; } .kerb p { margin-top: 10px; }
 }
 @media (max-width: 330px) { .head .btn { display: none; } }
 .tellus { position: relative; } .tellus a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; font-size: 17px; }
